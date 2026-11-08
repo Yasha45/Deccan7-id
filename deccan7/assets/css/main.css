@@ -28,7 +28,7 @@ p{margin:0 0 1.2em}
 /* Header: white, 110px, NOT sticky */
 .d7-header{position:static;background:#fff;height:110px}
 .d7-header__in{display:flex;align-items:center;justify-content:space-between;height:110px}
-.d7-logo{display:block;line-height:0}
+.d7-logo{display:block;line-height:0;flex:0 0 auto}
 .d7-logo img,.custom-logo{width:241px;height:76px;max-width:none;border-radius:6px;object-fit:contain;display:block}
 .d7-nav{display:flex;align-items:center}
 .d7-menu{display:flex;list-style:none;margin:0;padding:0}
@@ -125,6 +125,7 @@ p{margin:0 0 1.2em}
 	.d7-header{height:auto;position:relative}
 	.d7-header__in{height:96px}
 	.d7-logo img,.custom-logo{width:201px;height:63px}
+	.d7-header .wp-block-navigation.d7-menu{align-items:flex-end}
 	.d7-burger{display:block}
 	.d7-nav{position:absolute;left:0;right:0;top:96px;background:#fff;z-index:50;border-top:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);display:none}
 	.d7-nav.is-open{display:block}
