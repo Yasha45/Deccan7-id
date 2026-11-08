@@ -174,3 +174,15 @@ p{margin:0 0 1.2em}
 	.d7-pagehead h1{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Contact form */
+.d7-form{max-width:900px}
+.d7-form label{display:block;font-weight:600;color:var(--grey);margin-bottom:6px;font-size:16px}
+.d7-form label span{font-weight:400;font-size:14px}
+.d7-form input[type=text],.d7-form input[type=email],.d7-form input[type=tel],.d7-form textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid #94a3b8;border-radius:0;background:#fff;color:#0f172a}
+.d7-form input:focus,.d7-form textarea:focus{outline:2px solid var(--gold);outline-offset:0}
+.d7-form__hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.d7-form__notice{padding:14px 18px;border-radius:5px;font-size:16px;margin-bottom:20px}
+.d7-form__notice--ok{background:#ecfdf5;color:#065f46}
+.d7-form__notice--err{background:#fef2f2;color:#991b1b}
+.d7-footer .d7-btn--yellow{cursor:pointer}
