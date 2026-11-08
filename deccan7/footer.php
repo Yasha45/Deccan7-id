@@ -23,7 +23,11 @@
 		<div>
 			<h3><?php esc_html_e( 'Stay Updated With Us', 'deccan7' ); ?></h3>
 			<p class="d7-footer__news"><?php esc_html_e( 'Get news on new batches, tournaments and admission offers.', 'deccan7' ); ?></p>
-			<a class="d7-btn d7-btn--yellow d7-btn--sm" href="#"><?php esc_html_e( 'Contact Us', 'deccan7' ); ?></a>
+			<?php if ( shortcode_exists( 'jetpack_subscription_form' ) ) : ?>
+				<?php echo do_shortcode( '[jetpack_subscription_form show_subscribers_total="false" submit_button_text="Submit"]' ); ?>
+			<?php else : ?>
+				<a class="d7-btn d7-btn--yellow d7-btn--sm" href="#"><?php esc_html_e( 'Contact Us', 'deccan7' ); ?></a>
+			<?php endif; ?>
 		</div>
 	</div>
 	<div class="d7-wrap d7-footer__bar">

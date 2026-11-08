@@ -99,9 +99,11 @@ p{margin:0 0 1.2em}
 .d7-qa p{font-size:16px;line-height:1.7;color:var(--grey)}
 
 /* Inner pages */
-.d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);padding:60px 0;text-align:center}
+.d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);padding:56px 0;min-height:0;text-align:center}
 .d7-pagehead h1{font-family:var(--f-head);font-weight:700;font-size:44px;text-transform:uppercase;color:#fff}
-.d7-content{max-width:900px;font-size:17px}
+.d7-content{max-width:1200px;font-size:17px}
+.d7-content>p,.d7-content>ul{max-width:900px}
+.d7-center-btn{text-align:center}
 .d7-content h2{font-family:var(--f-head);font-size:30px;margin:1.4em 0 .5em}
 .d7-content ul{padding-left:28px}
 .d7-post{margin-bottom:28px}
