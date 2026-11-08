@@ -33,9 +33,6 @@ function deccan7_head() {
 	$img = get_template_directory_uri() . '/assets/img/';
 	echo '<link rel="icon" type="image/png" href="' . esc_url( $img . 'favicon.png' ) . '">' . "\n";
 	echo '<meta name="theme-color" content="#3f0269">' . "\n";
-	if ( function_exists( 'deccan7_seo_plugin_active' ) && deccan7_seo_plugin_active() ) {
-		echo '<meta property="og:image" content="' . esc_url( $img . 'og.jpg' ) . '">' . "\n";
-	}
 }
 add_action( 'wp_head', 'deccan7_head', 5 );
 
