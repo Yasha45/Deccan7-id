@@ -125,7 +125,8 @@ p{margin:0 0 1.2em}
 	.d7-header{height:auto;position:relative}
 	.d7-header__in{height:96px}
 	.d7-logo img,.custom-logo{width:201px;height:63px}
-	.d7-header .wp-block-navigation.d7-menu{align-items:flex-end}
+	.d7-header .d7-nav .d7-menu{align-items:flex-end}
+	.d7-header .d7-nav .d7-menu>li{align-self:stretch}
 	.d7-burger{display:block}
 	.d7-nav{position:absolute;left:0;right:0;top:96px;background:#fff;z-index:50;border-top:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);display:none}
 	.d7-nav.is-open{display:block}
