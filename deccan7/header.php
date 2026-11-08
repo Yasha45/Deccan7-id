@@ -22,7 +22,6 @@
 				'fallback_cb'    => 'deccan7_fallback_menu',
 			) );
 			?>
-			<a class="d7-btn d7-btn--gold d7-nav__cta" href="#join"><?php esc_html_e( 'Book a Free Trial', 'deccan7' ); ?></a>
 		</nav>
 	</div>
 </header>

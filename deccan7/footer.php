@@ -1,38 +1,34 @@
 </main>
 <footer class="d7-footer">
 	<div class="d7-wrap d7-footer__grid">
-		<div>
-			<?php deccan7_logo(); ?>
-			<p class="d7-footer__about"><?php esc_html_e( 'Deccan7 Sports Academy trains young athletes with certified coaches, structured programs and a love for the game.', 'deccan7' ); ?></p>
+		<div class="d7-footer__about">
+			<p><?php esc_html_e( 'Deccan7 is a sports academy for young athletes. Certified coaches, structured programs and modern facilities for cricket, football, badminton and more.', 'deccan7' ); ?></p>
 		</div>
 		<div>
-			<h3><?php esc_html_e( 'Quick Links', 'deccan7' ); ?></h3>
-			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'footer',
-				'container'      => false,
-				'menu_class'     => 'd7-footer__list',
-				'fallback_cb'    => function () {
-					echo '<ul class="d7-footer__list">';
-					foreach ( array( 'Programs', 'Coaches', 'Facilities', 'Admissions', 'About Us', 'Contact Us' ) as $i ) {
-						echo '<li><a href="#">' . esc_html( $i ) . '</a></li>';
-					}
-					echo '</ul>';
-				},
-			) );
-			?>
+			<h3><?php esc_html_e( 'Company', 'deccan7' ); ?></h3>
+			<ul class="d7-footer__list">
+				<li><a href="#"><?php esc_html_e( 'About Us', 'deccan7' ); ?></a></li>
+				<li><a href="#"><?php esc_html_e( 'Contact Us', 'deccan7' ); ?></a></li>
+				<li><a href="#"><?php esc_html_e( 'Blog', 'deccan7' ); ?></a></li>
+			</ul>
 		</div>
 		<div>
 			<h3><?php esc_html_e( 'Legal', 'deccan7' ); ?></h3>
 			<ul class="d7-footer__list">
-				<li><a href="#"><?php esc_html_e( 'Privacy Policy', 'deccan7' ); ?></a></li>
-				<li><a href="#"><?php esc_html_e( 'Terms & Conditions', 'deccan7' ); ?></a></li>
 				<li><a href="#"><?php esc_html_e( 'Disclaimer', 'deccan7' ); ?></a></li>
+				<li><a href="#"><?php esc_html_e( 'Privacy', 'deccan7' ); ?></a></li>
+				<li><a href="#"><?php esc_html_e( 'Terms', 'deccan7' ); ?></a></li>
 			</ul>
 		</div>
+		<div>
+			<h3><?php esc_html_e( 'Stay Updated With Us', 'deccan7' ); ?></h3>
+			<p class="d7-footer__news"><?php esc_html_e( 'Get news on new batches, tournaments and admission offers.', 'deccan7' ); ?></p>
+			<a class="d7-btn d7-btn--yellow d7-btn--sm" href="#"><?php esc_html_e( 'Contact Us', 'deccan7' ); ?></a>
+		</div>
 	</div>
-	<div class="d7-footer__bar">
-		<div class="d7-wrap">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Deccan7. <?php esc_html_e( 'All rights reserved.', 'deccan7' ); ?></div>
+	<div class="d7-wrap d7-footer__bar">
+		<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php esc_html_e( 'Deccan7. All rights reserved.', 'deccan7' ); ?></span>
+		<span class="d7-social"><a href="#" aria-label="X">X</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a></span>
 	</div>
 </footer>
 <?php wp_footer(); ?>
