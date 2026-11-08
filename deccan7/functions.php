@@ -60,3 +60,4 @@ function deccan7_fallback_menu() {
 	}
 	echo '</ul>';
 }
+require_once get_template_directory() . '/inc/pages.php';
