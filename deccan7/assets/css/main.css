@@ -94,9 +94,9 @@ p{margin:0 0 1.2em}
 .d7-faqhead h2{font-family:var(--f-head);font-weight:700;font-size:44px;color:#fff;margin-bottom:12px}
 .d7-faqhead p{color:#fff;font-size:16px;margin:0}
 .d7-faqs{padding:40px 0 60px}
-.d7-faq{border-bottom:1px solid var(--line);padding:18px 8px 6px}
-.d7-faq h4{font-family:var(--f-body);font-weight:700;font-size:17px;color:#000;margin-bottom:10px}
-.d7-faq p{font-size:16px;line-height:1.7;color:var(--grey)}
+.d7-qa{border-bottom:1px solid var(--line);padding:18px 8px 6px}
+.d7-qa h4{font-family:var(--f-body);font-weight:700;font-size:17px;color:#000;margin-bottom:10px}
+.d7-qa p{font-size:16px;line-height:1.7;color:var(--grey)}
 
 /* Inner pages */
 .d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);padding:60px 0;text-align:center}
@@ -116,8 +116,7 @@ p{margin:0 0 1.2em}
 .d7-footer a{color:#fff;text-decoration:none}
 .d7-footer .d7-btn--yellow{color:#000}
 .d7-footer__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:50px;padding-top:26px;padding-bottom:30px;font-size:14px}
-.d7-social{display:flex;gap:10px}
-.d7-social a{width:28px;height:28px;border-radius:50%;background:#fff;color:#000!important;display:grid;place-items:center;font-size:13px;font-weight:700}
+.d7-social a{margin-left:18px;font-size:14px}
 
 /* Tablet */
 @media (max-width:921px){

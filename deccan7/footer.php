@@ -28,7 +28,7 @@
 	</div>
 	<div class="d7-wrap d7-footer__bar">
 		<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php esc_html_e( 'Deccan7. All rights reserved.', 'deccan7' ); ?></span>
-		<span class="d7-social"><a href="#" aria-label="X">X</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a></span>
+		<span class="d7-social"><a href="#">X</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">Instagram</a></span>
 	</div>
 </footer>
 <?php wp_footer(); ?>

@@ -164,9 +164,9 @@ $faqs = array(
 	</div>
 </section>
 <section class="d7-section d7-faqs">
-	<div class="d7-wrap d7-narrow">
+	<div class="d7-wrap d7-narrow" style="max-width:840px;margin-left:auto;margin-right:auto">
 		<?php foreach ( $faqs as $f ) : ?>
-			<div class="d7-faq"><h4><?php echo esc_html( $f[0] ); ?></h4><p><?php echo esc_html( $f[1] ); ?></p></div>
+			<div class="d7-qa"><h4><?php echo esc_html( $f[0] ); ?></h4><p><?php echo esc_html( $f[1] ); ?></p></div>
 		<?php endforeach; ?>
 	</div>
 </section>
