@@ -46,3 +46,9 @@ If Home or Footer content is ever emptied, the theme falls back to the built-in 
 3. The imported pages keep their `d7-*` classes. `assets/css/wp-presets.css` ports the colour, font and spacing presets used by the converted blocks, so they render like the preview.
 4. Not carried by the export (set up again on GoDaddy): header and footer (use Site Text > Footer and Appearance > Menus), site title/tagline (Settings > General), and Jetpack forms/subscribe blocks (install Jetpack on GoDaddy, or use the built-in contact form shortcode `[deccan7_contact_form]`).
 5. The preview site is private, so the importer may not be able to download its images. Download the Media Library from the free site and upload the files to GoDaddy if images are missing.
+
+## Import file (academy version)
+`dist/deccan7-academy-export.xml` is a WordPress import file (all 11 pages, the full Home page, Primary and Footer menus), generated from this theme's own content.
+- **Fresh site:** you do not need it. Activating the theme creates the same pages and menus.
+- **If you import it:** import it *before* activating the theme (Tools > Import > WordPress), then activate. Importing into a site that already has these pages creates duplicates (the importer never overwrites).
+- After importing, set Settings > Reading > "A static page" > Home.

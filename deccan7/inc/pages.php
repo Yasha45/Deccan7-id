@@ -122,7 +122,7 @@ function deccan7_provision() {
 		return $mid;
 	};
 	$locations = get_theme_mod( 'nav_menu_locations', array() );
-	$locations['primary'] = $make( 'Deccan7 Primary', array( 'programs', 'coaches', 'facilities', 'admissions', 'about-us', 'contact-us' ) );
+	$locations['primary'] = $make( 'Deccan7 Primary', array( 'programs', 'coaches', 'facilities', 'admissions' ) );
 	$locations['footer']  = $make( 'Deccan7 Footer', array( 'privacy-policy', 'terms-conditions', 'disclaimer', 'blog' ) );
 	set_theme_mod( 'nav_menu_locations', $locations );
 

@@ -1,0 +1,834 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+<title>Deccan7 Sports Academy</title>
+<link>https://example.com</link>
+<description>Sports academy for young athletes</description>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<language>en-US</language>
+<wp:wxr_version>1.2</wp:wxr_version>
+<wp:base_site_url>https://example.com</wp:base_site_url>
+<wp:base_blog_url>https://example.com</wp:base_blog_url>
+<wp:term><wp:term_id>201</wp:term_id><wp:term_taxonomy>nav_menu</wp:term_taxonomy><wp:term_slug>deccan7-primary</wp:term_slug><wp:term_name><![CDATA[Deccan7 Primary]]></wp:term_name></wp:term>
+<wp:term><wp:term_id>202</wp:term_id><wp:term_taxonomy>nav_menu</wp:term_taxonomy><wp:term_slug>deccan7-footer</wp:term_slug><wp:term_name><![CDATA[Deccan7 Footer]]></wp:term_name></wp:term>
+<item>
+<title>Home</title>
+<link>https://example.com/home/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=101</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:html -->
+<section class="d7-hero">
+	<div class="d7-wrap">
+		<span class="d7-pill">Deccan7 Sports Academy</span>
+		<h1>Sports Academy – Train Like a Champion at Deccan7</h1>
+		<p class="d7-hero__btns">
+			<a class="d7-btn d7-btn--yellow" href="#">📞 Book Free Trial</a>
+			<a class="d7-btn d7-btn--red" href="#programs">View Programs</a>
+		</p>
+		<div class="d7-kpis">
+			<div><strong>1000+</strong><span>Students</span></div>
+			<div><strong>5*</strong><span>Ratings</span></div>
+			<div><strong>10+</strong><span>Years</span></div>
+			<div><strong>100%</strong><span>Dedication</span></div>
+		</div>
+	</div>
+</section>
+	
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="d7-section d7-intro">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-poppins">Sports Academy – Professional Coaching for Young Athletes</h2>
+		<p class="d7-center">Love sport? Then the thrill of improving every week, playing in a team and competing is something you have definitely thought about. At Deccan7, your child can start training in minutes and build skills that last.<br>We are a trusted neighbourhood academy. You choose the sport, and we place your child in the right batch with certified coaches and a safe, supportive environment.</p>
+
+					<div class="d7-offer">
+				<div class="d7-offer__logo"><span>🏏</span></div>
+				<div class="d7-offer__text"><small>Admission Offer</small><strong>15% Off + Free Kit on Annual Enrolment</strong></div>
+				<div class="d7-offer__rate">4.9<small>/5</small></div>
+				<a class="d7-btn d7-btn--orange" href="#">Enrol Now</a>
+			</div>
+					<div class="d7-offer">
+				<div class="d7-offer__logo"><span>⚽</span></div>
+				<div class="d7-offer__text"><small>Sibling Offer</small><strong>10% Off for the Second Child</strong></div>
+				<div class="d7-offer__rate">4.9<small>/5</small></div>
+				<a class="d7-btn d7-btn--orange" href="#">Enrol Now</a>
+			</div>
+					<div class="d7-offer">
+				<div class="d7-offer__logo"><span>🏸</span></div>
+				<div class="d7-offer__text"><small>Multi-Sport Offer</small><strong>Add a 2nd Sport at 30% Off</strong></div>
+				<div class="d7-offer__rate">4.9<small>/5</small></div>
+				<a class="d7-btn d7-btn--orange" href="#">Enrol Now</a>
+			</div>
+		
+		<p>With Deccan7 you can:</p>
+		<ul class="d7-bullets">
+			<li>Train in cricket, football, badminton, athletics and more</li>
+			<li>Join age-wise and skill-wise batches</li>
+			<li>Learn from certified, experienced coaches</li>
+			<li>Get monthly progress reports for parents</li>
+			<li>Prepare for tournaments and selection trials</li>
+			<li>Use modern grounds, courts and a conditioning gym</li>
+		</ul>
+	</div>
+</section>
+	
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="d7-section d7-steps">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-gold">How to Join Deccan7 Sports Academy?</h2>
+		<p class="d7-center">Joining Deccan7 is the simplest thing you will do today. Just follow these 3 steps:</p>
+		<div class="d7-cards3">
+			<div class="d7-step"><span class="d7-step__i">📞</span><span class="d7-tag">Connect</span><strong>Contact Our Team</strong><p>Call or message us with your child’s age and favourite sport</p></div>
+			<div class="d7-step"><span class="d7-step__i">⚡</span><span class="d7-tag">Try</span><strong>Attend a Free Trial</strong><p>Join a trial session and meet your coach, no commitment</p></div>
+			<div class="d7-step"><span class="d7-step__i">🏃</span><span class="d7-tag">Start</span><strong>Enrol &amp; Start Training</strong><p>Pick a batch, complete admission and begin training</p></div>
+		</div>
+		<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="#">📞 Book Free Trial</a></p>
+	</div>
+</section>
+	
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="d7-section d7-programs" id="programs">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-black">Our Sports Programs</h2>
+		<p class="d7-center">We offer coaching across all the popular sports. Here is a complete overview of every program available at Deccan7.</p>
+		<div class="d7-tablewrap" tabindex="0" role="region" aria-label="Programs overview">
+			<table class="d7-table">
+				<thead><tr><th>Program</th><th>Sport</th><th>Age Group</th><th>Training</th><th>Monthly Fee</th></tr></thead>
+				<tbody>
+									<tr><td>Cricket Academy</td><td>Cricket</td><td>Ages 6–18</td><td>5 days / week</td><td>₹2,500</td></tr>
+									<tr><td>Football Academy</td><td>Football</td><td>Ages 5–17</td><td>4 days / week</td><td>₹2,000</td></tr>
+									<tr><td>Badminton Academy</td><td>Badminton</td><td>Ages 6–20</td><td>5 days / week</td><td>₹2,200</td></tr>
+									<tr><td>Athletics &amp; Fitness</td><td>Athletics</td><td>Ages 8+</td><td>3 days / week</td><td>₹1,500</td></tr>
+									<tr><td>Basketball Academy</td><td>Basketball</td><td>Ages 7–18</td><td>3 days / week</td><td>₹1,800</td></tr>
+									<tr><td>Tennis Academy</td><td>Tennis</td><td>Ages 6–18</td><td>4 days / week</td><td>₹3,000</td></tr>
+									<tr><td>Swimming Academy</td><td>Swimming</td><td>Ages 5+</td><td>3 days / week</td><td>₹2,400</td></tr>
+									<tr><td>Kabaddi Academy</td><td>Kabaddi</td><td>Ages 10–20</td><td>4 days / week</td><td>₹1,200</td></tr>
+									<tr><td>Table Tennis Academy</td><td>Table Tennis</td><td>Ages 6–18</td><td>4 days / week</td><td>₹1,600</td></tr>
+									<tr><td>Yoga &amp; Wellness</td><td>Yoga</td><td>Ages 8+</td><td>3 days / week</td><td>₹1,000</td></tr>
+								</tbody>
+			</table>
+		</div>
+		<p class="d7-note">All programs include certified coaching, a monthly progress report and access to academy facilities. Fees shown are sample values.</p>
+
+					<h3 class="d7-h3">1. Cricket Academy</h3>
+			<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="#">📞 Book Free Trial</a></p>			<p>Batting, bowling, fielding and match play with certified coaches on turf and matting pitches. Players get video analysis of their technique and regular practice matches.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 6–18</td></tr>
+						<tr><td>Training Days</td><td>5 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Evening</td></tr>
+						<tr><td>Highlight</td><td>Net sessions with bowling machines</td></tr>
+						<tr><td>Monthly Fee</td><td>₹2,500</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">2. Football Academy</h3>
+						<p>Ball mastery, tactics and fitness built around small-sided games and age-group leagues. Sessions are split by age and skill so every player is challenged.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 5–17</td></tr>
+						<tr><td>Training Days</td><td>4 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning &amp; Evening</td></tr>
+						<tr><td>Highlight</td><td>Small-sided match play</td></tr>
+						<tr><td>Monthly Fee</td><td>₹2,000</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">3. Badminton Academy</h3>
+						<p>Footwork, stroke play and court craft on international-standard wooden courts, with multi-shuttle drills and singles and doubles tactics.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 6–20</td></tr>
+						<tr><td>Training Days</td><td>5 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning &amp; Evening</td></tr>
+						<tr><td>Highlight</td><td>Multi-shuttle drills</td></tr>
+						<tr><td>Monthly Fee</td><td>₹2,200</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">4. Athletics &amp; Fitness</h3>
+			<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="#">📞 Book Free Trial</a></p>			<p>Running technique, strength and conditioning for school athletes and everyday fitness, with simple progress tracking every month.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 8+</td></tr>
+						<tr><td>Training Days</td><td>3 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning</td></tr>
+						<tr><td>Highlight</td><td>Sprint and endurance blocks</td></tr>
+						<tr><td>Monthly Fee</td><td>₹1,500</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">5. Basketball Academy</h3>
+						<p>Dribbling, shooting and team play on a full-size indoor court, with weekend friendly games against other academies.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 7–18</td></tr>
+						<tr><td>Training Days</td><td>3 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Evening</td></tr>
+						<tr><td>Highlight</td><td>Shooting form clinics</td></tr>
+						<tr><td>Monthly Fee</td><td>₹1,800</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">6. Tennis Academy</h3>
+						<p>Stroke fundamentals, serve and match tactics on hard courts with small groups for more time with the coach.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 6–18</td></tr>
+						<tr><td>Training Days</td><td>4 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning &amp; Evening</td></tr>
+						<tr><td>Highlight</td><td>Serve and return drills</td></tr>
+						<tr><td>Monthly Fee</td><td>₹3,000</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">7. Swimming Academy</h3>
+			<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="#">📞 Book Free Trial</a></p>			<p>Water safety, stroke technique and endurance in a supervised pool, from first-time swimmers to competitive squads.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 5+</td></tr>
+						<tr><td>Training Days</td><td>3 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning</td></tr>
+						<tr><td>Highlight</td><td>Stroke correction</td></tr>
+						<tr><td>Monthly Fee</td><td>₹2,400</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">8. Kabaddi Academy</h3>
+						<p>Raiding and defending skills, agility and strength work with regular practice matches.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 10–20</td></tr>
+						<tr><td>Training Days</td><td>4 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Evening</td></tr>
+						<tr><td>Highlight</td><td>Raid and tackle drills</td></tr>
+						<tr><td>Monthly Fee</td><td>₹1,200</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">9. Table Tennis Academy</h3>
+						<p>Spin, speed and placement with robot-assisted practice and friendly league nights.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 6–18</td></tr>
+						<tr><td>Training Days</td><td>4 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Evening</td></tr>
+						<tr><td>Highlight</td><td>Robot-assisted practice</td></tr>
+						<tr><td>Monthly Fee</td><td>₹1,600</td></tr>
+					</tbody>
+				</table>
+			</div>
+					<h3 class="d7-h3">10. Yoga &amp; Wellness</h3>
+			<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="#">📞 Book Free Trial</a></p>			<p>Flexibility, balance, breathing and recovery routines that complement sport training and help prevent injuries.</p>
+			<div class="d7-tablewrap">
+				<table class="d7-table d7-table--two">
+					<thead><tr><th>Feature</th><th>Details</th></tr></thead>
+					<tbody>
+						<tr><td>Age Group</td><td>Ages 8+</td></tr>
+						<tr><td>Training Days</td><td>3 days / week</td></tr>
+						<tr><td>Batch Timing</td><td>Morning</td></tr>
+						<tr><td>Highlight</td><td>Recovery routines</td></tr>
+						<tr><td>Monthly Fee</td><td>₹1,000</td></tr>
+					</tbody>
+				</table>
+			</div>
+		
+		<h3 class="d7-h3">Student &amp; Parent Support</h3>
+		<p>Our support team is available during academy hours to help with admissions, fees and batch changes.</p>
+		<div class="d7-tablewrap">
+			<table class="d7-table d7-table--two">
+				<thead><tr><th>Support Type</th><th>How We Help</th></tr></thead>
+				<tbody>
+					<tr><td>🎓 Admissions Help</td><td>Guidance on choosing the right sport, batch and timings</td></tr>
+					<tr><td>💳 Fee Support</td><td>Clear fee schedules with monthly, quarterly and annual options</td></tr>
+					<tr><td>🔁 Batch Changes</td><td>Switch batches when school timings change</td></tr>
+					<tr><td>📈 Progress Reports</td><td>Monthly skill and fitness report for every student</td></tr>
+					<tr><td>🩹 Injury & Safety</td><td>First-aid trained staff at every session</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>When your child joins Deccan7, we share helpline numbers so you are never stuck without support.</p>
+
+		<h3 class="d7-h3">Safety &amp; Wellbeing:</h3>
+		<p>Sport should always be fun and within a child’s limits. Please keep these points in mind:</p>
+		<ul class="d7-bullets">
+			<li>Complete a basic health check before starting intense training</li>
+			<li>Always warm up and cool down with the coach</li>
+			<li>Stay hydrated and eat well on training days</li>
+			<li>Rest when injured and tell the coach early</li>
+			<li>Balance sport with school and sleep</li>
+		</ul>
+	</div>
+</section>
+	
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="d7-faqhead">
+	<div class="d7-wrap">
+		<h2>Frequently Asked Questions</h2>
+		<p>Get quick answers to commonly asked questions about Deccan7 Sports Academy.</p>
+	</div>
+</section>
+	
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="d7-section d7-faqs">
+	<div class="d7-wrap d7-narrow" style="max-width:840px;margin-left:auto;margin-right:auto">
+					<div class="d7-qa"><h4>Who can join Deccan7 Sports Academy?</h4><p>Children and young adults from age 5 upwards, from complete beginners to players preparing for competitive trials. Batches are grouped by age and skill level.</p></div>
+					<div class="d7-qa"><h4>Do you offer a trial class?</h4><p>Yes. Every new student can attend one free trial session in the sport of their choice before enrolling.</p></div>
+					<div class="d7-qa"><h4>What should my child bring on the first day?</h4><p>Sports shoes, comfortable kit, a water bottle and a towel. Sport-specific equipment is available to use at the academy during trials.</p></div>
+					<div class="d7-qa"><h4>Are the coaches certified?</h4><p>All head coaches hold recognised certifications and are supported by fitness and first-aid trained staff.</p></div>
+					<div class="d7-qa"><h4>Can parents watch the sessions?</h4><p>Yes. There is a parents’ gallery at every facility, and we share monthly progress reports for each student.</p></div>
+					<div class="d7-qa"><h4>How do I contact the academy?</h4><p>Use the contact page, call the front desk, or visit during training hours. Our team usually replies within one working day.</p></div>
+					<div class="d7-qa"><h4>Can my child learn more than one sport?</h4><p>Yes. Students can add a second sport at a discounted fee, with batches planned so timings do not clash.</p></div>
+			</div>
+</section>
+	
+<!-- /wp:html -->
+
+]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>101</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[home]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Programs</title>
+<link>https://example.com/programs/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=102</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Structured coaching in popular sports, with batches grouped by age and skill level. Fees shown are sample values.</p><!-- /wp:paragraph --><!-- wp:html -->
+<div class="d7-tablewrap"><table class="d7-table"><thead><tr><th>Program</th><th>Sport</th><th>Age Group</th><th>Training</th><th>Monthly Fee</th></tr></thead><tbody><tr><td>Cricket Academy</td><td>Cricket</td><td>Ages 6–18</td><td>5 days / week</td><td>₹2,500</td></tr><tr><td>Football Academy</td><td>Football</td><td>Ages 5–17</td><td>4 days / week</td><td>₹2,000</td></tr><tr><td>Badminton Academy</td><td>Badminton</td><td>Ages 6–20</td><td>5 days / week</td><td>₹2,200</td></tr><tr><td>Athletics &amp; Fitness</td><td>Athletics</td><td>Ages 8+</td><td>3 days / week</td><td>₹1,500</td></tr><tr><td>Basketball Academy</td><td>Basketball</td><td>Ages 7–18</td><td>3 days / week</td><td>₹1,800</td></tr><tr><td>Tennis Academy</td><td>Tennis</td><td>Ages 6–18</td><td>4 days / week</td><td>₹3,000</td></tr><tr><td>Swimming Academy</td><td>Swimming</td><td>Ages 5+</td><td>3 days / week</td><td>₹2,400</td></tr><tr><td>Kabaddi Academy</td><td>Kabaddi</td><td>Ages 10–20</td><td>4 days / week</td><td>₹1,200</td></tr><tr><td>Table Tennis Academy</td><td>Table Tennis</td><td>Ages 6–18</td><td>4 days / week</td><td>₹1,600</td></tr><tr><td>Yoga &amp; Wellness</td><td>Yoga</td><td>Ages 8+</td><td>3 days / week</td><td>₹1,000</td></tr></tbody></table></div>
+<!-- /wp:html --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Book a Free Trial</a></div><!-- /wp:button --></div><!-- /wp:buttons -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>102</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[programs]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Coaches</title>
+<link>https://example.com/coaches/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=103</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Our coaches are certified, experienced and committed to every student’s progress.</p><!-- /wp:paragraph --><!-- wp:html -->
+<div class="d7-cards3"><div class="d7-step"><span class="d7-step__i">🏏</span><span class="d7-tag">Cricket</span><strong>Coach Name</strong><p>Head coach with 10+ years of experience. Profile to be added.</p></div><div class="d7-step"><span class="d7-step__i">⚽</span><span class="d7-tag">Football</span><strong>Coach Name</strong><p>Head coach with youth-league experience. Profile to be added.</p></div><div class="d7-step"><span class="d7-step__i">🏸</span><span class="d7-tag">Badminton</span><strong>Coach Name</strong><p>Head coach and former state-level player. Profile to be added.</p></div></div>
+<!-- /wp:html --><!-- wp:heading --><h2>Our coaching approach</h2><!-- /wp:heading --><!-- wp:list --><ul><li>Technique first, then speed and power</li><li>Age-appropriate drills and workloads</li><li>Regular assessments and parent feedback</li><li>First-aid trained support staff</li></ul><!-- /wp:list -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>103</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[coaches]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Facilities</title>
+<link>https://example.com/facilities/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=104</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Train in a safe, modern environment built for young athletes.</p><!-- /wp:paragraph --><!-- wp:html -->
+<div class="d7-cards3"><div class="d7-step"><span class="d7-step__i">🏏</span><span class="d7-tag">Cricket</span><strong>Turf and Matting Nets</strong><p>Net lanes with bowling machines and match pitch.</p></div><div class="d7-step"><span class="d7-step__i">⚽</span><span class="d7-tag">Football</span><strong>Floodlit Ground</strong><p>Full-size ground for evening sessions.</p></div><div class="d7-step"><span class="d7-step__i">🏸</span><span class="d7-tag">Badminton</span><strong>Indoor Courts</strong><p>International-standard wooden courts.</p></div><div class="d7-step"><span class="d7-step__i">🏀</span><span class="d7-tag">Basketball</span><strong>Indoor Court</strong><p>Full-size court for training and games.</p></div><div class="d7-step"><span class="d7-step__i">🏊</span><span class="d7-tag">Swimming</span><strong>Supervised Pool</strong><p>Lifeguard-supervised pool for all levels.</p></div><div class="d7-step"><span class="d7-step__i">💪</span><span class="d7-tag">Fitness</span><strong>Conditioning Gym</strong><p>Strength and recovery area for athletes.</p></div></div>
+<!-- /wp:html -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>104</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[facilities]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Admissions</title>
+<link>https://example.com/admissions/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=105</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Joining Deccan7 takes three simple steps.</p><!-- /wp:paragraph --><!-- wp:html -->
+<div class="d7-cards3"><div class="d7-step"><span class="d7-step__i">📞</span><span class="d7-tag">Connect</span><strong>Contact Our Team</strong><p>Call or message us with your child’s age and favourite sport</p></div><div class="d7-step"><span class="d7-step__i">⚡</span><span class="d7-tag">Try</span><strong>Attend a Free Trial</strong><p>Join a trial session and meet your coach, no commitment</p></div><div class="d7-step"><span class="d7-step__i">🏃</span><span class="d7-tag">Start</span><strong>Enrol &amp; Start Training</strong><p>Pick a batch, complete admission and begin training</p></div></div>
+<!-- /wp:html --><!-- wp:heading --><h2>Current offers</h2><!-- /wp:heading --><!-- wp:list --><ul><li>Admission offer: 15% off + free kit on annual enrolment</li><li>Sibling offer: 10% off for the second child</li><li>Multi-sport offer: add a second sport at 30% off</li></ul><!-- /wp:list --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Book a Free Trial</a></div><!-- /wp:button --></div><!-- /wp:buttons -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>105</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[admissions]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>About Us</title>
+<link>https://example.com/about-us/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=106</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Deccan7 Sports Academy helps young athletes play, improve and compete in a supportive environment.</p><!-- /wp:paragraph --><!-- wp:heading --><h2>Our mission</h2><!-- /wp:heading --><!-- wp:paragraph --><p>To build confident players and good people through quality coaching, fitness and sportsmanship.</p><!-- /wp:paragraph --><!-- wp:html -->
+<div class="d7-cards3"><div class="d7-step"><span class="d7-step__i">🎓</span><span class="d7-tag">Coaches</span><strong>Certified Coaches</strong><p>Experienced, certified and patient with every age group.</p></div><div class="d7-step"><span class="d7-step__i">🏟️</span><span class="d7-tag">Facilities</span><strong>Modern Facilities</strong><p>Grounds, courts and a conditioning gym.</p></div><div class="d7-step"><span class="d7-step__i">🛡️</span><span class="d7-tag">Safety</span><strong>Safe Sessions</strong><p>Supervised training with first-aid trained staff.</p></div></div>
+<!-- /wp:html -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>106</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[about-us]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Contact Us</title>
+<link>https://example.com/contact-us/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=107</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Reach out to book a free trial or ask about admissions.</p><!-- /wp:paragraph --><!-- wp:list --><ul><li><strong>Phone:</strong> to be added</li><li><strong>Email:</strong> to be added</li><li><strong>Address:</strong> to be added</li><li><strong>Hours:</strong> to be added</li></ul><!-- /wp:list --><!-- wp:heading --><h2>Send us a message</h2><!-- /wp:heading --><!-- wp:shortcode -->
+[deccan7_contact_form]
+<!-- /wp:shortcode -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>107</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[contact-us]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Privacy Policy</title>
+<link>https://example.com/privacy-policy/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=108</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>We collect only the information needed to process admissions and communicate with parents and students. We do not sell personal data. Contact us to request access to, or deletion of, your information.</p><!-- /wp:paragraph -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>108</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[privacy-policy]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Terms &amp; Conditions</title>
+<link>https://example.com/terms-conditions/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=109</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>By enrolling at Deccan7 you agree to follow academy rules, safety instructions and fee schedules shared at admission. Fees are non-transferable unless stated otherwise.</p><!-- /wp:paragraph -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>109</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[terms-conditions]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Disclaimer</title>
+<link>https://example.com/disclaimer/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=110</guid>
+<description></description>
+<content:encoded><![CDATA[<!-- wp:paragraph --><p>Sports activity carries an inherent risk of injury. Parents and guardians should ensure students are medically fit to participate. Program details and fees are subject to change.</p><!-- /wp:paragraph -->]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>110</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[disclaimer]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Blog</title>
+<link>https://example.com/blog/</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?page_id=111</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>111</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[blog]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>0</wp:menu_order>
+<wp:post_type><![CDATA[page]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+</item>
+<item>
+<title>Programs</title>
+<link>https://example.com/?p=112</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=112</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>112</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[112]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>1</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-primary"><![CDATA[Deccan7 Primary]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[102]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Coaches</title>
+<link>https://example.com/?p=113</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=113</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>113</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[113]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>2</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-primary"><![CDATA[Deccan7 Primary]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[103]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Facilities</title>
+<link>https://example.com/?p=114</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=114</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>114</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[114]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>3</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-primary"><![CDATA[Deccan7 Primary]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[104]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Admissions</title>
+<link>https://example.com/?p=115</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=115</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>115</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[115]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>4</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-primary"><![CDATA[Deccan7 Primary]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[105]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Privacy Policy</title>
+<link>https://example.com/?p=116</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=116</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>116</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[116]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>1</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-footer"><![CDATA[Deccan7 Footer]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[108]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Terms &amp; Conditions</title>
+<link>https://example.com/?p=117</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=117</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>117</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[117]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>2</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-footer"><![CDATA[Deccan7 Footer]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[109]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Disclaimer</title>
+<link>https://example.com/?p=118</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=118</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>118</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[118]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>3</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-footer"><![CDATA[Deccan7 Footer]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[110]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+<item>
+<title>Blog</title>
+<link>https://example.com/?p=119</link>
+<pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+<dc:creator><![CDATA[admin]]></dc:creator>
+<guid isPermaLink="false">https://example.com/?p=119</guid>
+<description></description>
+<content:encoded><![CDATA[]]></content:encoded>
+<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+<wp:post_id>119</wp:post_id>
+<wp:post_date><![CDATA[2026-11-09 12:00:00]]></wp:post_date>
+<wp:post_date_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_date_gmt>
+<wp:post_modified><![CDATA[2026-11-09 12:00:00]]></wp:post_modified>
+<wp:post_modified_gmt><![CDATA[2026-11-09 12:00:00]]></wp:post_modified_gmt>
+<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+<wp:post_name><![CDATA[119]]></wp:post_name>
+<wp:status><![CDATA[publish]]></wp:status>
+<wp:post_parent>0</wp:post_parent>
+<wp:menu_order>4</wp:menu_order>
+<wp:post_type><![CDATA[nav_menu_item]]></wp:post_type>
+<wp:post_password><![CDATA[]]></wp:post_password>
+<wp:is_sticky>0</wp:is_sticky>
+<category domain="nav_menu" nicename="deccan7-footer"><![CDATA[Deccan7 Footer]]></category>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_type]]></wp:meta_key><wp:meta_value><![CDATA[post_type]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_menu_item_parent]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object_id]]></wp:meta_key><wp:meta_value><![CDATA[111]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_object]]></wp:meta_key><wp:meta_value><![CDATA[page]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_target]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+<wp:postmeta><wp:meta_key><![CDATA[_menu_item_url]]></wp:meta_key><wp:meta_value><![CDATA[]]></wp:meta_value></wp:postmeta>
+</item>
+</channel>
+</rss>
