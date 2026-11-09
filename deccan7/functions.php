@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'DECCAN7_VERSION', '1.0.0' );
+define( 'DECCAN7_VERSION', '1.1.0' );
 
 function deccan7_setup() {
 	load_theme_textdomain( 'deccan7', get_template_directory() . '/languages' );
