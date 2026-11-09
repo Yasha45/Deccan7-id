@@ -91,8 +91,23 @@ function deccan7_provision() {
 			'post_title' => wp_strip_all_tags( html_entity_decode( $data[0] ) ), 'post_content' => $data[1],
 		) );
 	}
+	$home_content = '';
+	foreach ( deccan7_home_sections() as $section ) {
+		$home_content .= deccan7_html_block( $section ) . "\n\n";
+	}
 	$home = get_page_by_path( 'home' );
-	$home_id = $home ? $home->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'home', 'post_title' => 'Home', 'post_content' => '' ) );
+	if ( $home ) {
+		$home_id = $home->ID;
+		if ( '' === trim( $home->post_content ) ) {
+			wp_update_post( array( 'ID' => $home_id, 'post_content' => $home_content ) );
+		}
+	} else {
+		$home_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'home', 'post_title' => 'Home', 'post_content' => $home_content ) );
+	}
+	// Footer text lives in Site Text > Footer (exported with all content).
+	if ( ! get_posts( array( 'post_type' => 'd7_snippet', 'name' => 'footer', 'posts_per_page' => 1, 'post_status' => 'any' ) ) ) {
+		wp_insert_post( array( 'post_type' => 'd7_snippet', 'post_status' => 'publish', 'post_name' => 'footer', 'post_title' => 'Footer', 'post_content' => deccan7_html_block( deccan7_default_footer_html() ) ) );
+	}
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $home_id );
 	update_option( 'page_for_posts', $ids['blog'] );

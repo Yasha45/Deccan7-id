@@ -24,3 +24,18 @@ On activation the theme creates Home, Programs, Coaches, Facilities, Admissions,
 7. **Still placeholder:** phone, email, address, hours, coach profiles, fees, social links (`#`) and the "1000+ students" style statistics.
 
 Rebuild the zip with: `zip -r dist/deccan7-theme.zip deccan7`
+
+## Editing text and exporting it (for the content developer)
+All visible text is stored in WordPress, so it can be edited in wp-admin and exported with **Tools > Export > All content** (re-import on another site with Tools > Import > WordPress).
+
+| Text | Where to edit |
+|---|---|
+| Home page sections (hero, offers, steps, programs table, FAQs) | Pages > Home. Each section is a Custom HTML block, so edit the words only and leave tags like `<div class="...">` untouched. |
+| Inner pages (Programs, Coaches, Facilities, Admissions, About, Contact, legal) | Pages |
+| Footer text and links | **Site Text** > Footer (same Custom HTML block rules) |
+| Menu items | Appearance > Menus |
+| Site title and tagline | Settings > General (not included in Tools > Export; copy it by hand) |
+| Per-page SEO title and description | An SEO plugin (Yoast / Rank Math) on each page, or `deccan7_seo_map()` in `inc/seo.php` if no plugin is used |
+
+Not editable in wp-admin (they are in code): the colours and layout (`assets/css/main.css`), the contact form labels (`inc/contact.php`), and the 404 / blog list messages.
+If Home or Footer content is ever emptied, the theme falls back to the built-in default text.

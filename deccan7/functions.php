@@ -63,3 +63,5 @@ require_once get_template_directory() . '/inc/pages.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/data.php';
 require_once get_template_directory() . '/inc/contact.php';
+require_once get_template_directory() . '/inc/home.php';
+require_once get_template_directory() . '/inc/snippets.php';
