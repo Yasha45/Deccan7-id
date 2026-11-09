@@ -23,7 +23,8 @@ add_action( 'after_setup_theme', 'deccan7_setup' );
 
 function deccan7_assets() {
 	wp_enqueue_style( 'deccan7-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=DM+Sans:wght@400;500&display=swap', array(), null );
-	wp_enqueue_style( 'deccan7-style', get_template_directory_uri() . '/assets/css/main.css', array(), DECCAN7_VERSION );
+	wp_enqueue_style( 'deccan7-presets', get_template_directory_uri() . '/assets/css/wp-presets.css', array(), DECCAN7_VERSION );
+	wp_enqueue_style( 'deccan7-style', get_template_directory_uri() . '/assets/css/main.css', array( 'deccan7-presets' ), DECCAN7_VERSION );
 	wp_enqueue_script( 'deccan7-main', get_template_directory_uri() . '/assets/js/main.js', array(), DECCAN7_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'deccan7_assets' );

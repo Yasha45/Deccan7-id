@@ -39,3 +39,10 @@ All visible text is stored in WordPress, so it can be edited in wp-admin and exp
 
 Not editable in wp-admin (they are in code): the colours and layout (`assets/css/main.css`), the contact form labels (`inc/contact.php`), and the 404 / blog list messages.
 If Home or Footer content is ever emptied, the theme falls back to the built-in default text.
+
+## Workflow: build on the free WordPress.com site, export, import to GoDaddy
+1. Edit pages on the free site (Pages > edit). Use Tools > Export > All content to download the XML.
+2. On GoDaddy: install and activate `dist/deccan7-theme.zip`, then Tools > Import > WordPress (install the importer if asked). Tick "Download and import file attachments" and assign posts to your admin user.
+3. The imported pages keep their `d7-*` classes. `assets/css/wp-presets.css` ports the colour, font and spacing presets used by the converted blocks, so they render like the preview.
+4. Not carried by the export (set up again on GoDaddy): header and footer (use Site Text > Footer and Appearance > Menus), site title/tagline (Settings > General), and Jetpack forms/subscribe blocks (install Jetpack on GoDaddy, or use the built-in contact form shortcode `[deccan7_contact_form]`).
+5. The preview site is private, so the importer may not be able to download its images. Download the Media Library from the free site and upload the files to GoDaddy if images are missing.
