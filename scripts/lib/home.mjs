@@ -1,7 +1,7 @@
 // Home page sections (port of the theme's inc/home.php).
 import { esc, icon, programsTable } from './blocks.mjs';
 
-export function renderHome(home, programs, site) {
+export function renderHome(home, programs, site, reviews = { verified: false, items: [] }) {
   const cta = esc(site.ctaHref);
   const book = (cls = '') => `<a class="d7-btn d7-btn--yellow${cls}" href="${cta}">${icon('phone-call')}Book Free Trial</a>`;
   const table2 = (rows, head) =>
@@ -53,6 +53,15 @@ export function renderHome(home, programs, site) {
 	</div>
 </section>`;
 
+  const reviewsHtml = reviews.verified && reviews.items.length
+    ? `<section class="d7-section d7-reviews">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-black">What Parents Say</h2>
+		<div class="d7-cards3">${reviews.items.map((r) => `<div class="d7-step"><strong>${esc(r.name)}</strong><p>“${esc(r.text)}”</p><span class="d7-tag">${esc(String(r.rating))} / 5</span></div>`).join('')}</div>
+	</div>
+</section>`
+    : '';
+
   const programsHtml = `<section class="d7-section d7-programs" id="programs">
 	<div class="d7-wrap">
 		<h2 class="d7-h2-black">${esc(pr.h2)}</h2>
@@ -83,5 +92,5 @@ export function renderHome(home, programs, site) {
 	</div>
 </section>`;
 
-  return [heroHtml, introHtml, stepsHtml, programsHtml, faqHead, faqHtml].join('\n');
+  return [heroHtml, introHtml, stepsHtml, reviewsHtml, programsHtml, faqHead, faqHtml].filter(Boolean).join('\n');
 }

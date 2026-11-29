@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Coach Name",
+    "sport": "Cricket",
+    "icon": "cricket",
+    "bio": "Head coach with 10+ years of experience. Profile to be added.",
+    "credentials": [],
+    "verified": false
+  },
+  {
+    "name": "Coach Name",
+    "sport": "Football",
+    "icon": "ball-football",
+    "bio": "Head coach with youth-league experience. Profile to be added.",
+    "credentials": [],
+    "verified": false
+  },
+  {
+    "name": "Coach Name",
+    "sport": "Badminton",
+    "icon": "feather",
+    "bio": "Head coach and former state-level player. Profile to be added.",
+    "credentials": [],
+    "verified": false
+  }
+]

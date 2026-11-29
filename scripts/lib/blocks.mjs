@@ -60,6 +60,7 @@ export const programDetails = (programs, ctaHref) =>
 <h2>${esc(x.name)}</h2>
 ${i % 3 === 0 ? `<p><a class="d7-btn d7-btn--yellow d7-btn--sm" href="${esc(ctaHref)}">${icon('phone-call')}Book Free Trial</a></p>` : ''}
 <p>${esc(x.about)}</p>
+<p><a href="/programs/${slugify(x.sport)}/">${esc(x.sport)} coaching: full details and FAQs</a></p>
 <div class="d7-tablewrap"><table class="d7-table d7-table--two"><thead><tr><th>Feature</th><th>Details</th></tr></thead><tbody>
 <tr><td>Age Group</td><td>${esc(x.age)}</td></tr>
 <tr><td>Training Days</td><td>${esc(x.days)}</td></tr>

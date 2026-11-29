@@ -61,6 +61,8 @@ It builds the site with your real domain (canonical URLs, sitemap, Open Graph), 
 **Security headers.** `deploy/security-headers.conf` is installed by `setup-server.sh`. After HTTPS works, uncomment the `Strict-Transport-Security` line in `/etc/nginx/snippets/deccan7-security.conf` and reload nginx. If you add an external script, font or embed later, allow its host in the CSP line.
 
 ## Launch checklist
+`npm run launch-check` lists everything still to do (it exits with an error while any placeholder or launch switch remains). Full guidance for replacing the dummy content is in [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
+
 1. In `content/site.json` set the real domain (`url`), phone, email, address, hours and social links.
 2. Replace the placeholders: coach names (`content/pages.mjs`), fees (`content/programs.json`), and the stats row (`hero.kpis` in `content/home.json`, hidden until you have real numbers).
 3. Write the Privacy, Terms and Disclaimer pages properly (`content/pages.mjs`). They are one-paragraph stubs and you collect children's details.

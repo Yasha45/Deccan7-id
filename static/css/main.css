@@ -115,7 +115,7 @@ p{margin:0 0 1.2em}
 /* Footer */
 .d7-footer{background:var(--dark);color:#fff;padding-top:60px;font-size:14px}
 .d7-footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:40px}
-.d7-footer h3{font-family:var(--f-body);font-weight:500;font-size:22px;color:#fff;margin-bottom:24px}
+.d7-footer h2{font-family:var(--f-body);font-weight:500;font-size:22px;color:#fff;margin-bottom:24px}
 .d7-footer p{color:#fff;font-size:14px;line-height:1.7}
 .d7-footer__list{list-style:none;margin:0;padding:0}
 .d7-footer__list li{margin:0}
@@ -238,3 +238,9 @@ h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
 /* ---- Program detail blocks (Programs page) ---- */
 .d7-prog{scroll-margin-top:24px;margin-top:44px}
 .d7-prog h2{margin-top:0}
+
+.d7-lead{font-size:20px;color:var(--ink-2);max-width:900px}
+.d7-faqlist{max-width:900px}
+.d7-reviews .d7-step{text-align:left}
+.d7-nap{font-style:normal;margin-top:16px;font-size:15px;line-height:1.7}
+.d7-nap a{color:#fff}

@@ -98,5 +98,7 @@
     "newsTitle": "Questions About Admissions?",
     "newsText": "Ask about new batches, tournaments and admission offers."
   },
-  "ctaHref": "/contact-us/"
+  "ctaHref": "/contact-us/",
+  "indexable": false,
+  "pricesVerified": false
 }

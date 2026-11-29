@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc } from './lib/blocks.mjs';
 import { renderHome } from './lib/home.mjs';
+import { sportMeta, sportBody, sportFaq, sportPath, sportSlug } from './lib/sport.mjs';
 import pages from '../content/pages.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +20,9 @@ const readJson = (f) => JSON.parse(readFileSync(join(root, 'content', f), 'utf8'
 const site = readJson('site.json');
 const programs = readJson('programs.json');
 const home = readJson('home.json');
+const coaches = readJson('coaches.json');
+const reviews = readJson('reviews.json');
+const indexable = site.indexable !== false;
 const SITE_URL = (process.env.SITE_URL || site.url).replace(/\/+$/, '');
 const abs = (path) => SITE_URL + path;
 
@@ -29,6 +33,7 @@ if (/^https?:\/\/(www\.)?example\.(com|org|net)$/i.test(SITE_URL)) {
   console.warn(`WARNING: ${msg}`);
 }
 
+if (!indexable) console.warn('NOTICE: site.json "indexable" is false: every page is noindex and robots.txt disallows crawling. Set it to true at launch.');
 const livePages = pages.filter((p) => !p.draft);
 
 // Last real content change (git), used for sitemap <lastmod>. Falls back to today.
@@ -76,6 +81,10 @@ function academyEntity() {
     areaServed: c.areaServed,
     hasMap: c.mapUrl,
     sameAs: socialUrls,
+    ...(reviews.verified && reviews.items.length ? {
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: +(reviews.items.reduce((a, r) => a + r.rating, 0) / reviews.items.length).toFixed(1), reviewCount: reviews.items.length, bestRating: 5, worstRating: 1 },
+      review: reviews.items.map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.text, ...(r.date && { datePublished: r.date }) })),
+    } : {}),
   });
 }
 const websiteEntity = () => ({ '@type': 'WebSite', '@id': SITE_ID, name: site.name, url: abs('/'), inLanguage: site.lang, publisher: { '@id': ORG_ID } });
@@ -94,28 +103,37 @@ function pageEntity({ type = 'WebPage', path, name, description, breadcrumb }) {
     breadcrumb: breadcrumb ? { '@id': abs(path) + '#breadcrumb' } : undefined,
   });
 }
-const breadcrumbEntity = (path, title) => ({
+const breadcrumbEntity = (path, chain) => ({
   '@type': 'BreadcrumbList',
   '@id': abs(path) + '#breadcrumb',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: title, item: abs(path) },
-  ],
+  itemListElement: chain.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
 });
-const faqEntity = () => ({
+const faqEntity = (path, items) => ({
   '@type': 'FAQPage',
-  '@id': abs('/') + '#faq',
-  mainEntity: home.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  '@id': abs(path) + '#faq',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
-const serviceEntities = () =>
-  programs.map((x) => ({
+const feeNumber = (fee) => Number(String(fee).replace(/[^0-9.]/g, '')) || null;
+const serviceEntity = (x) => {
+  const price = feeNumber(x.fee);
+  return {
     '@type': 'Service',
-    '@id': abs('/programs/') + '#' + x.sport.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    '@id': abs(sportPath(x)) + '#service',
     name: x.name,
     serviceType: `${x.sport} coaching`,
     description: x.about,
     provider: { '@id': ORG_ID },
-    url: abs('/programs/') + '#' + x.sport.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    url: abs(sportPath(x)),
+    audience: { '@type': 'PeopleAudience', suggestedAudience: x.age },
+    // Prices are published as an Offer only after site.json "pricesVerified" is set to true.
+    ...(site.pricesVerified && price ? { offers: { '@type': 'Offer', price, priceCurrency: 'INR', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' }, url: abs(sportPath(x)) } } : {}),
+  };
+};
+const personEntities = () =>
+  coaches.filter((k) => k.verified).map((k) => clean({
+    '@type': 'Person', '@id': abs('/coaches/') + '#' + k.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    name: k.name, jobTitle: `${k.sport} Coach`, description: k.bio, knowsAbout: k.sport, worksFor: { '@id': ORG_ID },
+    hasCredential: (k.credentials || []).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
   }));
 const ld = (graph) => ({ '@context': 'https://schema.org', '@graph': graph });
 
@@ -127,7 +145,8 @@ function head({ title, description, path, noindex = false, schema, preload = tru
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ''}
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`}
+${noindex ? '<meta name="robots" content="noindex">' : ''}
+${path === '/404.html' ? '' : `<link rel="canonical" href="${esc(url)}">`}
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -155,16 +174,24 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(
 const nav = () =>
   `<ul class="d7-menu">${site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul>`;
 
+// Name, address, phone on every page (consistent NAP helps local search). Omitted until real details exist.
+function nap() {
+  const a = c.addressDetail || {};
+  const addr = [a.streetAddress, a.addressLocality, a.addressRegion, a.postalCode].filter(Boolean).join(', ');
+  const lines = [addr && esc(addr), c.phone && `<a href="tel:${esc(c.phone.replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>`, c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`].filter(Boolean);
+  return lines.length ? `<address class="d7-nap"><strong>${esc(site.name)}</strong><br>${lines.join('<br>')}</address>` : '';
+}
+
 function footer() {
   const f = site.footer;
   const list = (items) => `<ul class="d7-footer__list">${items.map((i) => `<li><a href="${esc(i.href)}">${esc(i.label)}</a></li>`).join('')}</ul>`;
   const social = site.social.filter((s) => s.url);
   return `<div class="d7-wrap d7-footer__grid">
-	<div class="d7-footer__about"><p>${esc(f.about)}</p></div>
-	<div><h3>Company</h3>${list(f.company)}</div>
-	<div><h3>Legal</h3>${list(f.legal)}</div>
+	<div class="d7-footer__about"><p>${esc(f.about)}</p>${nap()}</div>
+	<div><h2>Company</h2>${list(f.company)}</div>
+	<div><h2>Legal</h2>${list(f.legal)}</div>
 	<div>
-		<h3>${esc(f.newsTitle)}</h3>
+		<h2>${esc(f.newsTitle)}</h2>
 		<p class="d7-footer__news">${esc(f.newsText)}</p>
 		<a class="d7-btn d7-btn--yellow d7-btn--sm" href="${esc(site.ctaHref)}">Contact Us</a>
 	</div>
@@ -175,7 +202,7 @@ function footer() {
 </div>`;
 }
 
-function layout({ seo, path, body, noindex, schema }) {
+function layout({ seo, path, body, noindex = !indexable, schema }) {
   return `<!doctype html>
 <html lang="${esc(site.lang)}">
 <head>
@@ -205,11 +232,13 @@ ${footer()}
 `;
 }
 
-const crumbs = (title) =>
-  `<nav class="d7-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${esc(title)}</li></ol></nav>`;
+const crumbs = (chain) =>
+  `<nav class="d7-crumbs" aria-label="Breadcrumb"><ol>${chain
+    .map((c, i) => (i < chain.length - 1 ? `<li><a href="${esc(c.path)}">${esc(c.name)}</a></li>` : `<li aria-current="page">${esc(c.name)}</li>`))
+    .join('')}</ol></nav>`;
 
-const innerPage = (title, html, withCrumbs = true) =>
-  `<section class="d7-pagehead"><div class="d7-wrap">${withCrumbs ? crumbs(title) : ''}<h1>${esc(title)}</h1></div></section>
+const innerPage = (title, html, chain) =>
+  `<section class="d7-pagehead"><div class="d7-wrap">${chain ? crumbs(chain) : ''}<h1>${esc(title)}</h1></div></section>
 <section class="d7-section"><div class="d7-wrap d7-content">
 ${html}
 </div></section>`;
@@ -226,12 +255,12 @@ const sitemap = [];
 write('index.html', layout({
   seo: home.seo,
   path: '/',
-  body: renderHome(home, programs, site),
+  body: renderHome(home, programs, site, reviews),
   schema: ld([
     websiteEntity(),
     academyEntity(),
     pageEntity({ path: '/', name: home.seo.title, description: home.seo.description }),
-    faqEntity(),
+    faqEntity('/', home.faq.items),
   ]),
 }));
 sitemap.push('/');
@@ -239,14 +268,34 @@ sitemap.push('/');
 // Inner pages -> /<slug>/index.html (clean URLs).
 for (const pg of livePages) {
   const path = `/${pg.slug}/`;
+  const chain = [{ name: 'Home', path: '/' }, { name: pg.title, path }];
   const graph = [
     websiteEntity(),
     pageEntity({ type: pg.slug === 'contact-us' ? 'ContactPage' : 'WebPage', path, name: pg.seo.title, description: pg.seo.description, breadcrumb: true }),
-    breadcrumbEntity(path, pg.title),
+    breadcrumbEntity(path, chain),
   ];
   if (pg.slug === 'contact-us') graph.push(academyEntity());
-  if (pg.slug === 'programs') graph.push(...serviceEntities());
-  write(`${pg.slug}/index.html`, layout({ seo: pg.seo, path, body: innerPage(pg.title, pg.body), schema: ld(graph) }));
+  if (pg.slug === 'coaches') graph.push(...personEntities());
+  if (pg.slug === 'programs') {
+    graph.push({ '@type': 'ItemList', '@id': abs(path) + '#programs', name: 'Sports programs', itemListElement: programs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(sportPath(x)) })) });
+  }
+  write(`${pg.slug}/index.html`, layout({ seo: pg.seo, path, body: innerPage(pg.title, pg.body, chain), schema: ld(graph) }));
+  sitemap.push(path);
+}
+
+// One landing page per sport -> /programs/<sport>/ (generated from content/programs.json)
+for (const x of programs) {
+  const path = sportPath(x);
+  const m = sportMeta(x, site);
+  const chain = [{ name: 'Home', path: '/' }, { name: 'Programs', path: '/programs/' }, { name: x.sport, path }];
+  const graph = [
+    websiteEntity(),
+    pageEntity({ path, name: m.title, description: m.description, breadcrumb: true }),
+    breadcrumbEntity(path, chain),
+    serviceEntity(x),
+    faqEntity(path, sportFaq(x, site)),
+  ];
+  write(`programs/${sportSlug(x)}/index.html`, layout({ seo: { title: m.title, description: m.description }, path, body: innerPage(m.h1, sportBody(x, programs, site), chain), schema: ld(graph) }));
   sitemap.push(path);
 }
 
@@ -255,16 +304,20 @@ write('404.html', layout({
   seo: { title: `Page not found – ${site.name}`, description: '' },
   path: '/404.html',
   noindex: true,
-  body: innerPage('404', `<p>Page not found.</p><a class="d7-btn d7-btn--yellow" href="/">Back to home</a>`, false),
+  body: innerPage('404', `<p>Page not found.</p><a class="d7-btn d7-btn--yellow" href="/">Back to home</a>`, null),
 }));
 
 // sitemap.xml, robots.txt, web manifest, llms.txt
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+if (indexable) {
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map((p) => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+} else {
+  write('robots.txt', `# Pre-launch: not for indexing\nUser-agent: *\nDisallow: /\n`);
+}
 write('manifest.webmanifest', JSON.stringify({
   name: site.name,
   short_name: site.shortName,
@@ -289,6 +342,9 @@ write('llms.txt', `# ${site.name}
 
 ## Pages
 ${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}
+
+## Programs
+${programs.map((x) => `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`).join('\n')}
 ${facts.length ? `\n## Contact\n${facts.map((f) => `- ${f}`).join('\n')}\n` : ''}`);
 
-console.log(`Built ${sitemap.length + 1} pages -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);
+console.log(`Built ${sitemap.length + 1} pages (${programs.length} sport pages) -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);

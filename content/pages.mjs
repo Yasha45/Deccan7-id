@@ -1,13 +1,21 @@
 // Inner pages. Edit text here; run `npm run build` to regenerate the site.
 // `body` is raw HTML placed inside the page template. Home lives in home.json.
 import { readFileSync } from 'node:fs';
-import { p, h2, ul, button, cards, programsTable, programDetails, contactForm } from '../scripts/lib/blocks.mjs';
+import { p, h2, ul, button, cards, programsTable, programDetails, contactForm, esc } from '../scripts/lib/blocks.mjs';
 
 const programs = JSON.parse(readFileSync(new URL('./programs.json', import.meta.url)));
+const coaches = JSON.parse(readFileSync(new URL('./coaches.json', import.meta.url)));
 const site = JSON.parse(readFileSync(new URL('./site.json', import.meta.url)));
 const trial = button('Book a Free Trial', site.ctaHref);
 const c = site.contact;
-const contactLine = (label, v) => `<strong>${label}:</strong> ${v || 'to be added'}`;
+const ad = c.addressDetail || {};
+const addressText = [ad.streetAddress, ad.addressLocality, ad.addressRegion, ad.postalCode].filter(Boolean).join(', ') || c.address || '';
+const hoursText = (c.openingHours || []).join('; ') || c.hours || '';
+const TBA = 'to be added';
+const contactLine = (label, html) => `<strong>${label}:</strong> ${html || TBA}`;
+const phoneHtml = c.phone ? `<a href="tel:${esc(c.phone.replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>` : '';
+const emailHtml = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
+const addressHtml = addressText ? esc(addressText) + (c.mapUrl ? ` (<a href="${esc(c.mapUrl)}" rel="noopener">view on map</a>)` : '') : '';
 
 export default [
   {
@@ -25,11 +33,7 @@ export default [
     seo: { title: 'Certified Sports Coaches – Deccan7 Sports Academy', description: 'Meet the certified coaches at Deccan7 Sports Academy. Technique-first, age-appropriate coaching with regular assessments and parent feedback.' },
     body:
       p('Our coaches are certified, experienced and committed to every student’s progress.') +
-      cards([
-        ['cricket', 'Cricket', 'Coach Name', 'Head coach with 10+ years of experience. Profile to be added.'],
-        ['ball-football', 'Football', 'Coach Name', 'Head coach with youth-league experience. Profile to be added.'],
-        ['feather', 'Badminton', 'Coach Name', 'Head coach and former state-level player. Profile to be added.'],
-      ]) +
+      cards(coaches.map((k) => [k.icon, k.sport, k.name, k.bio])) +
       h2('Our coaching approach') +
       ul(['Technique first, then speed and power', 'Age-appropriate drills and workloads', 'Regular assessments and parent feedback', 'First-aid trained support staff']),
   },
@@ -83,7 +87,7 @@ export default [
     seo: { title: 'Contact Deccan7 Sports Academy – Book a Free Trial', description: 'Contact Deccan7 Sports Academy to book a free trial or ask about admissions, batches and fees. Send us a message and we reply within one working day.' },
     body:
       p('Reach out to book a free trial or ask about admissions.') +
-      ul([contactLine('Phone', c.phone), contactLine('Email', c.email), contactLine('Address', c.address), contactLine('Hours', c.hours)]) +
+      ul([contactLine('Phone', phoneHtml), contactLine('Email', emailHtml), contactLine('Address', addressHtml), contactLine('Hours', esc(hoursText))]) +
       h2('Send us a message') +
       contactForm(),
   },
