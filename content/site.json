@@ -6,7 +6,12 @@
   "lang": "en-IN",
   "themeColor": "#002266",
   "tagline": "Sports academy for young athletes",
-  "sports": ["Cricket", "Football", "Badminton", "Athletics"],
+  "sports": [
+    "Cricket",
+    "Football",
+    "Badminton",
+    "Athletics"
+  ],
   "contact": {
     "phone": "",
     "email": "",
@@ -14,31 +19,73 @@
     "hours": ""
   },
   "social": [
-    { "label": "X", "url": "" },
-    { "label": "Facebook", "url": "" },
-    { "label": "YouTube", "url": "" },
-    { "label": "Instagram", "url": "" }
+    {
+      "label": "X",
+      "url": ""
+    },
+    {
+      "label": "Facebook",
+      "url": ""
+    },
+    {
+      "label": "YouTube",
+      "url": ""
+    },
+    {
+      "label": "Instagram",
+      "url": ""
+    }
   ],
   "nav": [
-    { "label": "Programs", "href": "/programs/" },
-    { "label": "Coaches", "href": "/coaches/" },
-    { "label": "Facilities", "href": "/facilities/" },
-    { "label": "Admissions", "href": "/admissions/" }
+    {
+      "label": "Programs",
+      "href": "/programs/"
+    },
+    {
+      "label": "Coaches",
+      "href": "/coaches/"
+    },
+    {
+      "label": "Facilities",
+      "href": "/facilities/"
+    },
+    {
+      "label": "Admissions",
+      "href": "/admissions/"
+    }
   ],
   "footer": {
     "about": "Deccan7 is a sports academy for young athletes. Certified coaches, structured programs and modern facilities for cricket, football, badminton and more.",
     "company": [
-      { "label": "About Us", "href": "/about-us/" },
-      { "label": "Contact Us", "href": "/contact-us/" },
-      { "label": "Blog", "href": "/blog/" }
+      {
+        "label": "About Us",
+        "href": "/about-us/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact-us/"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog/"
+      }
     ],
     "legal": [
-      { "label": "Disclaimer", "href": "/disclaimer/" },
-      { "label": "Privacy", "href": "/privacy-policy/" },
-      { "label": "Terms", "href": "/terms-conditions/" }
+      {
+        "label": "Disclaimer",
+        "href": "/disclaimer/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy-policy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms-conditions/"
+      }
     ],
-    "newsTitle": "Stay Updated With Us",
-    "newsText": "Get news on new batches, tournaments and admission offers."
+    "newsTitle": "Questions About Admissions?",
+    "newsText": "Ask about new batches, tournaments and admission offers."
   },
   "ctaHref": "/contact-us/"
 }

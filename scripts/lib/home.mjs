@@ -20,7 +20,7 @@ export function renderHome(home, programs, site) {
 			${book()}
 			<a class="d7-btn d7-btn--red" href="#programs">View Programs</a>
 		</p>
-		<div class="d7-kpis">${hero.kpis.map((k) => `<div><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></div>`).join('')}</div>
+		${hero.kpis.length ? `<div class="d7-kpis">${hero.kpis.map((k) => `<div><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></div>`).join('')}</div>` : ''}
 	</div>
 </section>`;
 
@@ -33,7 +33,6 @@ export function renderHome(home, programs, site) {
         (o) => `<div class="d7-offer">
 			<div class="d7-offer__logo"><span>${esc(o.icon)}</span></div>
 			<div class="d7-offer__text"><small>${esc(o.label)}</small><strong>${esc(o.text)}</strong></div>
-			<div class="d7-offer__rate">4.9<small>/5</small></div>
 			<a class="d7-btn d7-btn--orange" href="${cta}">Enrol Now</a>
 		</div>`
       )
@@ -90,7 +89,7 @@ export function renderHome(home, programs, site) {
 
   const faqHtml = `<section class="d7-section d7-faqs">
 	<div class="d7-wrap d7-narrow" style="max-width:840px;margin-left:auto;margin-right:auto">
-		${faq.items.map((f) => `<div class="d7-qa"><h4>${esc(f.q)}</h4><p>${esc(f.a)}</p></div>`).join('\n\t\t')}
+		${faq.items.map((f) => `<div class="d7-qa"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n\t\t')}
 	</div>
 </section>`;
 

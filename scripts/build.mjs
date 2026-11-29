@@ -31,7 +31,7 @@ const cssV = hash('css/main.css');
 const jsV = hash('js/main.js');
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=DM+Sans:wght@400;500&display=swap';
+  'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap';
 
 function head({ title, description, path, noindex = false, schema }) {
   const url = abs(path);
