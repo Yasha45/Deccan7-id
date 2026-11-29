@@ -73,6 +73,8 @@ const c = site.contact;
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)));
 const socialUrls = site.social.map((s) => s.url).filter(Boolean);
 
+const feeNumber = (fee) => Number(String(fee).replace(/[^0-9.]/g, '')) || null;
+
 function academyEntity() {
   const a = clean(c.addressDetail || {});
   const hasGeo = c.geo && c.geo.latitude != null && c.geo.longitude != null;
@@ -94,6 +96,20 @@ function academyEntity() {
     areaServed: c.areaServed,
     hasMap: c.mapUrl,
     sameAs: socialUrls,
+    // With no separate sport pages, the programs are described right here on the business entity.
+    hasOfferCatalog: site.sportPages === false ? {
+      '@type': 'OfferCatalog',
+      name: 'Sports programs',
+      itemListElement: programs.map((x) => {
+        const price = feeNumber(x.fee);
+        return {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: x.name, serviceType: `${x.sport} coaching`, description: x.about, audience: { '@type': 'PeopleAudience', suggestedAudience: x.age } },
+          // Prices are published only after site.json "pricesVerified" is true.
+          ...(site.pricesVerified && price ? { price, priceCurrency: 'INR' } : {}),
+        };
+      }),
+    } : undefined,
     ...(reviews.verified && reviews.items.length ? {
       aggregateRating: { '@type': 'AggregateRating', ratingValue: +(reviews.items.reduce((a, r) => a + r.rating, 0) / reviews.items.length).toFixed(1), reviewCount: reviews.items.length, bestRating: 5, worstRating: 1 },
       review: reviews.items.map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.text, ...(r.date && { datePublished: r.date }) })),
@@ -126,7 +142,6 @@ const faqEntity = (path, items) => ({
   '@id': abs(path) + '#faq',
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
-const feeNumber = (fee) => Number(String(fee).replace(/[^0-9.]/g, '')) || null;
 const serviceEntity = (x) => {
   const price = feeNumber(x.fee);
   return {
@@ -345,7 +360,7 @@ write('llms.txt', `# ${site.name}
 
 ${keyPages.length ? `## Pages\n${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}\n` : ''}
 ## Programs
-${(site.sportPages === false ? [] : programs).map((x) => `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`).join('\n')}
+${programs.map((x) => (site.sportPages === false ? `- ${x.name}: ${x.age}, ${x.days}, ${x.timing.toLowerCase()} batches` : `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`)).join('\n')}
 ${facts.length ? `\n## Contact\n${facts.map((f) => `- ${f}`).join('\n')}\n` : ''}`);
 
-console.log(`Built ${sitemap.length + 1} pages (${programs.length} sport pages) -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);
+console.log(`Built ${sitemap.length + 1} pages${site.sportPages === false ? '' : ` (${programs.length} sport pages)`} -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);

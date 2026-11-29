@@ -82,5 +82,5 @@
     "appleTouchIcon": "/img/apple-touch-icon.png",
     "social": "/img/og.jpg"
   },
-  "sportPages": true
+  "sportPages": false
 }

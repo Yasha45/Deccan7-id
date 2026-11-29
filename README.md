@@ -1,7 +1,6 @@
 # Deccan7 Sports Academy website
 
-A plain static site (no WordPress, no PHP, no database) plus a small Node service for the contact form.
-Clean URLs (`/programs/cricket/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
+A plain static site (no WordPress, no PHP, no database): currently a single Home page, controlled from `content/home.json`. SEO tags, structured data, sitemap and robots.txt are generated at build time. (`server/contact.mjs` is a small email service from an earlier contact form; the site no longer uses it.)
 
 ```
 content/      All text and data  (site.json, home.json, programs.json, pages.mjs)
