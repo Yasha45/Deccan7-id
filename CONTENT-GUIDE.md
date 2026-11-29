@@ -23,11 +23,11 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 | Extra sport FAQs, custom title/description | `programs.json` → `faq`, `seoTitle`, `seoDescription` | that sport's page |
 | Parent reviews (real ones only) | `reviews.json` (set `"verified": true`) | Home "What Parents Say" + rating markup |
 | **Everything on the Home page:** text, buttons (label + link + icon), hero and section images, section order, show/hide a section, SEO title/description. Read the `_help` block at the top of the file. | `home.json` | Home (visible Q&A; FAQ markup is also emitted but Google no longer shows FAQ rich results, so the value is the visible text) |
-| Other pages and their title/description | `pages.mjs` | each page |
+| Extra pages (none at the moment; the Blog is hidden) with title/description | `pages.mjs` | each page |
 
 ## 3. Writing rules that make pages rank and get quoted by AI answers
 - **Answer first.** The first sentence of every page states the answer in plain words (who, what, where, for whom). AI assistants quote opening sentences.
-- **Name the place.** Mention the city/area naturally in headings and the first paragraph of Home, About and each sport page.
+- **Name the place.** Mention the city/area naturally in headings and the first paragraph of Home and each sport page.
 - **Titles 30-60 characters, descriptions 120-155.** One topic per page; the title says what the page is, the description says why to click. The checker flags anything outside range.
 - **Questions as headings, short answers under them** (1-3 sentences). Real questions parents ask: cost, age, timings, kit, safety, trial class.
 - **Be specific and true.** Real coach names and credentials, real years, real fees, real photos. Never invent reviews, ratings or student numbers: it harms trust and can breach search-engine policies.

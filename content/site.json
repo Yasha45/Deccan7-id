@@ -54,26 +54,8 @@
   "nav": [],
   "footer": {
     "about": "Deccan7 is a sports academy for young athletes. Certified coaches, structured programs and modern facilities for cricket, football, badminton and more.",
-    "company": [
-      {
-        "label": "About Us",
-        "href": "/about-us/"
-      }
-    ],
-    "legal": [
-      {
-        "label": "Disclaimer",
-        "href": "/disclaimer/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy-policy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms-conditions/"
-      }
-    ],
+    "company": [],
+    "legal": [],
     "newsTitle": "Questions About Admissions?",
     "newsText": "Ask about new batches, tournaments and admission offers.",
     "ctaLabel": "Chat on WhatsApp"

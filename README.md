@@ -1,7 +1,7 @@
 # Deccan7 Sports Academy website
 
 A plain static site (no WordPress, no PHP, no database) plus a small Node service for the contact form.
-Clean URLs (`/about-us/`, `/programs/cricket/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
+Clean URLs (`/programs/cricket/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
 
 ```
 content/      All text and data  (site.json, home.json, programs.json, pages.mjs)
@@ -28,7 +28,7 @@ npm run preview      # http://localhost:8080
 | **Whole Home page** (text, buttons and links, images, section order, show/hide sections, FAQs). Start with the `_help` notes at the top. | `content/home.json` |
 | Logo, favicon, social preview and inner-page banner images | `content/site.json` → `images` |
 | Programs and fees (feeds the Home table and the sport pages) | `content/programs.json` |
-| About / legal pages (and Blog, hidden) with their SEO title + description | `content/pages.mjs` |
+| Extra pages, if you add any (the hidden Blog is the only one now) with their SEO title + description | `content/pages.mjs` |
 | Colours, layout | `static/css/main.css` |
 | Icons | `content/icons/*.svg` ([Tabler Icons](https://tabler.io/icons), MIT). Use the file name (e.g. `cricket`) as the `icon` value in the content files. |
 
@@ -66,7 +66,6 @@ It builds the site with your real domain (canonical URLs, sitemap, Open Graph), 
 
 1. In `content/site.json` set the real domain (`url`), phone, email, address, hours and social links.
 2. Replace the placeholders: coach names (`content/pages.mjs`), fees (`content/programs.json`), and the stats row (`hero.kpis` in `content/home.json`, hidden until you have real numbers).
-3. Write the Privacy, Terms and Disclaimer pages properly (`content/pages.mjs`). They are one-paragraph stubs and you collect children's details.
-4. Deploy to the server's IP or a test subdomain first. Check every page, `/api/health`, a test enquiry email, and the site on a real phone.
-5. Switch DNS, run certbot, then enable the HSTS line (see Security headers).
-6. Submit `https://yourdomain/sitemap.xml` in Google Search Console.
+3. Deploy to the server's IP or a test subdomain first. Check every page, `/api/health`, a test enquiry email, and the site on a real phone.
+4. Switch DNS, run certbot, then enable the HSTS line (see Security headers).
+5. Submit `https://yourdomain/sitemap.xml` in Google Search Console.

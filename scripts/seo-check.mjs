@@ -28,7 +28,7 @@ const attr = (h, re) => (h.match(re) || [])[1];
 
 const titles = new Map(), descs = new Map();
 const ids = new Set(), refs = new Set();
-const isLegal = (u) => ['/privacy-policy/', '/terms-conditions/', '/disclaimer/', '/404.html'].includes(u);
+const isLegal = (u) => u === '/404.html';
 
 for (const { url, html } of pages) {
   const is404 = url === '/404.html';

@@ -193,10 +193,10 @@ function footer() {
   const f = site.footer;
   const list = (items) => `<ul class="d7-footer__list">${items.map((i) => `<li><a href="${esc(i.href)}">${esc(i.label)}</a></li>`).join('')}</ul>`;
   const social = site.social.filter((s) => s.url);
-  return `<div class="d7-wrap d7-footer__grid">
+  const cols = [f.company.length && `<div><h2>Company</h2>${list(f.company)}</div>`, f.legal.length && `<div><h2>Legal</h2>${list(f.legal)}</div>`].filter(Boolean);
+  return `<div class="d7-wrap d7-footer__grid d7-footer__grid--n${2 + cols.length}">
 	<div class="d7-footer__about"><p>${esc(f.about)}</p>${nap()}</div>
-	<div><h2>Company</h2>${list(f.company)}</div>
-	<div><h2>Legal</h2>${list(f.legal)}</div>
+	${cols.join('\n\t')}
 	<div>
 		<h2>${esc(f.newsTitle)}</h2>
 		<p class="d7-footer__news">${esc(f.newsText)}</p>
@@ -337,15 +337,13 @@ write('manifest.webmanifest', JSON.stringify({
 }, null, 2) + '\n');
 
 // llms.txt: a plain-language summary for AI tools that read it (Google Search ignores it; harmless).
-const keyPages = livePages.filter((p) => !['privacy-policy', 'terms-conditions', 'disclaimer'].includes(p.slug));
+const keyPages = livePages;
 const facts = [c.phone && `Phone: ${c.phone}`, c.email && `Email: ${c.email}`, c.addressDetail?.streetAddress && `Address: ${[c.addressDetail.streetAddress, c.addressDetail.addressLocality, c.addressDetail.addressRegion, c.addressDetail.postalCode].filter(Boolean).join(', ')}`, c.openingHours?.length && `Hours: ${c.openingHours.join('; ')}`].filter(Boolean);
 write('llms.txt', `# ${site.name}
 
 > ${home.seo.description}
 
-## Pages
-${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}
-
+${keyPages.length ? `## Pages\n${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}\n` : ''}
 ## Programs
 ${(site.sportPages === false ? [] : programs).map((x) => `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`).join('\n')}
 ${facts.length ? `\n## Contact\n${facts.map((f) => `- ${f}`).join('\n')}\n` : ''}`);
