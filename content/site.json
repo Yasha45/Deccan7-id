@@ -60,7 +60,7 @@
     "newsText": "Ask about new batches, tournaments and admission offers.",
     "ctaLabel": "Chat on WhatsApp"
   },
-  "indexable": false,
+  "indexable": true,
   "pricesVerified": false,
   "cta": {
     "url": "",
