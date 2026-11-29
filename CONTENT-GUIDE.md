@@ -20,7 +20,7 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 | Extra sport FAQs, custom title/description | `programs.json` → `faq`, `seoTitle`, `seoDescription` | that sport's page |
 | Coaches (name, sport, bio, credentials) | `coaches.json` (set `"verified": true` once real) | Coaches page; `Person` markup only when verified |
 | Parent reviews (real ones only) | `reviews.json` (set `"verified": true`) | Home "What Parents Say" + rating markup |
-| Home page text and FAQs | `home.json` | Home; the FAQs also become FAQ markup |
+| Home page text and FAQs | `home.json` | Home (visible Q&A; FAQ markup is also emitted but Google no longer shows FAQ rich results, so the value is the visible text) |
 | Other pages and their title/description | `pages.mjs` | each page |
 
 ## 3. Writing rules that make pages rank and get quoted by AI answers

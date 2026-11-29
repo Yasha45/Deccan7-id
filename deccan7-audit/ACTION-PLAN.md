@@ -9,7 +9,7 @@
 
 ## Phase 2: Build changes I can make now (no input needed)
 6. Fix titles: About duplicate brand; Programs ≤60 chars; Blog; expand short meta descriptions to 120–155 characters.
-7. Structured data: one site-wide Organization/SportsActivityLocation entity with `@id` (+ `address`, `telephone`, `openingHoursSpecification`, `priceRange`, `areaServed`, `sameAs` once supplied), `FAQPage` on Home, `BreadcrumbList` on inner pages, `ContactPage`, `Service/Course + Offer` per program.
+7. Structured data: one site-wide Organization/SportsActivityLocation entity with `@id` (+ `address`, `telephone`, `openingHoursSpecification`, `priceRange`, `areaServed`, `sameAs` once supplied), `FAQPage` on Home (Info only: Google retired FAQ rich results in May 2026), `BreadcrumbList` on inner pages, `ContactPage`, `Service/Course + Offer` per program.
 8. Sitemap `<lastmod>`; apple-touch-icon; web manifest.
 9. Speed: preload/`<img fetchpriority="high">` for the hero image; subset Inter to drop the 85 KB latin-ext file; AVIF/WebP images.
 10. Visual breadcrumbs; make Home programs a summary that links to /programs/ (remove cannibalising duplication).

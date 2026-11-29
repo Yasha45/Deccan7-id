@@ -57,7 +57,7 @@ The foundation is clean. The weak points are content depth, local/entity signals
 Current: one JSON-LD block on Home (`WebSite` + `SportsActivityLocation`), valid syntax.
 - [High] `SportsActivityLocation` lacks `address`, `telephone`, `openingHoursSpecification`, `geo`, `priceRange`, `areaServed`, `sameAs`, `email`. Google's local guidance depends on these.
 - [High] No Organization-level entity with `@id` that every page references; no `publisher`/`about` links.
-- [Medium] Add `FAQPage` for the Home FAQ. Note: since 2023 Google shows FAQ rich results only for well-known government and health sites, so the benefit is machine readability for Bing, Copilot and AI answer engines, not a Google rich result.
+- [Info] **FAQPage markup (correction):** Google retired FAQ rich results for all sites on 7 May 2026, so FAQ markup produces no Google search feature, and there is no confirmed AI-citation benefit. An earlier version of this report said otherwise (and cited a 2023 government/health restriction); that was out of date. The site now emits FAQPage on Home and sport pages because it is harmless and mirrors visible content, but treat it as Info, not a ranking lever. The visible question-and-answer text is what matters. Use `QAPage` only for genuine user-submitted Q&A.
 - [Medium] Add `BreadcrumbList` on inner pages, `Course`/`Offer` (or `Service`) with price for each program, `Person` for each coach once real, and `ContactPage` on Contact.
 - [Low] Review/AggregateRating markup only if you have real, first-party reviews you display. Do not add it otherwise (policy violation).
 
@@ -79,7 +79,7 @@ Throttled mobile (Slow-4G-like, 4x CPU): **LCP ≈ 2.0 s, CLS 0, TTFB ≈ 150 ms
 **Gaps:**
 - [High] **Entity facts are missing** (who, where, how to contact, when, how much). AI assistants cite facts they can extract; there are none beyond "cricket, football, badminton for ages 5+".
 - [High] No third-party corroboration: no Google Business Profile, social profiles, directory listings, reviews or press. AI systems weigh brand mentions outside your own site heavily. `sameAs` links are empty.
-- [Medium] Home FAQ is not marked up (see Schema). Add per-sport FAQs ("What age can my child start cricket?", "What does it cost?") on the future sport pages.
+- [Medium] Add per-sport question-and-answer sections ("What age can my child start cricket?", "What does it cost?") on the sport pages. Value comes from the visible, answer-first text, not from markup.
 - [Medium] Add answer-first summary sentences at the top of Programs, Admissions and each sport page (the 40–60 word direct answer an assistant can quote).
 - [Low, optional] `llms.txt` and `robots.txt` Content-Signal lines. Google Search ignores `llms.txt`, but some AI tools read it; it costs nothing once the content is real.
 - [Low] Agent-readiness: forms have labels, landmarks and a skip link exist; no WebMCP/ai-catalog (not needed for this business).
