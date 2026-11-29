@@ -44,7 +44,7 @@ p{margin:0 0 1.2em}
 .d7-burger span{display:block;height:3px;background:var(--navy);margin:5px 0;border-radius:2px}
 
 /* Hero */
-.d7-hero{background:linear-gradient(rgba(0,34,102,.45),rgba(0,34,102,.45)),url(../img/hero.jpg) center/cover no-repeat,var(--navy-2);background:linear-gradient(rgba(0,34,102,.45),rgba(0,34,102,.45)),image-set(url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg")) center/cover no-repeat,var(--navy-2);color:#fff;text-align:center;padding:84px 0 70px}
+.d7-hero{position:relative;overflow:hidden;background:var(--navy-2);color:#fff;text-align:center;padding:84px 0 70px}
 .d7-pill{display:inline-block;background:rgba(70,84,84,.75);color:var(--yellow);font-family:var(--f-head);font-size:18px;line-height:1;text-transform:uppercase;padding:14px 24px;border-radius:999px}
 .d7-hero h1{font-family:var(--f-head);font-size:60px;line-height:66px;font-weight:700;text-transform:uppercase;color:#fff;margin:30px 0 20px}
 .d7-hero__btns{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:0}
@@ -103,7 +103,7 @@ p{margin:0 0 1.2em}
 .d7-qa p{font-size:16px;line-height:1.7;color:var(--grey)}
 
 /* Inner pages */
-.d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),image-set(url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg")) center/cover,var(--navy-2);padding:56px 0;min-height:0;text-align:center}
+.d7-pagehead{position:relative;overflow:hidden;background:var(--navy-2);padding:56px 0;min-height:0;text-align:center}
 .d7-pagehead h1{font-family:var(--f-head);font-weight:700;font-size:44px;text-transform:uppercase;color:#fff}
 .d7-content{max-width:1200px;font-size:17px}
 .d7-content>p,.d7-content>ul{max-width:900px}
@@ -249,3 +249,13 @@ h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
 a.d7-offer{text-decoration:none;color:inherit;cursor:pointer}
 a.d7-offer:hover{border-color:var(--yellow)}
 a.d7-offer:hover .d7-btn{filter:brightness(.95)}
+
+/* Background photos are real <img> elements (set in the JSON files), with a navy tint on top */
+.d7-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.d7-hero::before,.d7-pagehead::before{content:"";position:absolute;inset:0;z-index:1}
+.d7-hero::before{background:rgba(0,34,102,.45)}
+.d7-pagehead::before{background:rgba(0,34,102,.6)}
+.d7-hero>.d7-wrap,.d7-pagehead>.d7-wrap{position:relative;z-index:2}
+/* Optional section photo */
+.d7-figure{margin:28px auto;max-width:1200px}
+.d7-figure img{display:block;width:100%;height:auto;border-radius:8px}

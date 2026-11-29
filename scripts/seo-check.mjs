@@ -88,6 +88,14 @@ for (const { url, html } of pages) {
 }
 for (const r of refs) if (!ids.has(r)) E('site', `JSON-LD references ${r} but no page defines it`);
 
+/* ---------- image weight (big photos slow the site and hurt rankings) ---------- */
+const imgFiles = new Set();
+for (const { html } of pages) for (const m of html.matchAll(/(?:src|srcset)="(\/img\/[^"\s]+)"/g)) imgFiles.add(m[1]);
+for (const u of imgFiles) {
+  const p = join(pub, u);
+  if (existsSync(p) && statSync(p).size > 200 * 1024) W(u, `${Math.round(statSync(p).size / 1024)} KB: compress or resize this image (keep under 200 KB)`);
+}
+
 /* ---------- site-level files ---------- */
 const indexable = site.indexable !== false;
 const robots = existsSync(join(pub, 'robots.txt')) ? readFileSync(join(pub, 'robots.txt'), 'utf8') : '';

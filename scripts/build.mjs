@@ -11,8 +11,12 @@ import { fileURLToPath } from 'node:url';
 import { esc } from './lib/blocks.mjs';
 import { resolveCta } from './lib/cta.mjs';
 import { renderHome } from './lib/home.mjs';
+import { resolveImage, picture, preloadTag } from './lib/media.mjs';
 import { sportMeta, sportBody, sportFaq, sportPath, sportSlug } from './lib/sport.mjs';
 import pages from '../content/pages.mjs';
+
+// Content mistakes (bad link, missing image, unknown section...) print one plain line instead of a stack trace.
+process.on('uncaughtException', (e) => { console.error('\nERROR: ' + e.message + (process.env.D7_DEBUG ? '\n' + e.stack : '')); process.exit(1); });
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public');
@@ -37,6 +41,13 @@ if (/^https?:\/\/(www\.)?example\.(com|org|net)$/i.test(SITE_URL)) {
 }
 
 if (!indexable) console.warn('NOTICE: site.json "indexable" is false: every page is noindex and robots.txt disallows crawling. Set it to true at launch.');
+// Images (site.json -> images, home.json -> hero.image). Missing files stop the build with a clear message.
+const IMG = site.images;
+const logoImg = resolveImage(IMG.logo, 'content/site.json images.logo');
+const pageHeadImg = resolveImage(IMG.pageHead, 'content/site.json images.pageHead');
+const homeHeroImg = resolveImage(home.hero.image, 'content/home.json hero.image');
+const logoSquareUrl = IMG.logoSquare;
+const socialUrl = IMG.social;
 const livePages = pages.filter((p) => !p.draft);
 
 // Last real content change (git), used for sitemap <lastmod>. Falls back to today.
@@ -71,8 +82,8 @@ function academyEntity() {
     '@id': ORG_ID,
     name: site.name,
     url: abs('/'),
-    logo: { '@type': 'ImageObject', url: abs('/img/logo-square.png'), width: 512, height: 512 },
-    image: abs('/img/og.jpg'),
+    logo: { '@type': 'ImageObject', url: abs(logoSquareUrl), width: 512, height: 512 },
+    image: abs(socialUrl),
     description: home.seo.description,
     sport: site.sports,
     telephone: c.phone,
@@ -102,7 +113,7 @@ function pageEntity({ type = 'WebPage', path, name, description, breadcrumb }) {
     inLanguage: site.lang,
     isPartOf: { '@id': SITE_ID },
     about: { '@id': ORG_ID },
-    primaryImageOfPage: abs('/img/og.jpg'),
+    primaryImageOfPage: abs(socialUrl),
     breadcrumb: breadcrumb ? { '@id': abs(path) + '#breadcrumb' } : undefined,
   });
 }
@@ -141,17 +152,17 @@ const personEntities = () =>
 const ld = (graph) => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------- HTML shell ---------- */
-function head({ title, description, path, noindex = false, schema, preload = true }) {
+function head({ title, description, path, noindex = false, schema, preloadImg = pageHeadImg }) {
   const url = abs(path);
-  const img = abs('/img/og.jpg');
+  const img = abs(socialUrl);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${path === '/404.html' ? '' : `<link rel="canonical" href="${esc(url)}">`}
-<link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="${esc(IMG.favicon)}">
+<link rel="apple-touch-icon" href="${esc(IMG.appleTouchIcon)}">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="${esc(site.themeColor)}">
 <meta property="og:type" content="website">
@@ -169,7 +180,7 @@ ${description ? `<meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(img)}">
 <link rel="preload" href="/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-${preload ? '<link rel="preload" href="/img/hero.webp" as="image" type="image/webp" fetchpriority="high">' : ''}
+${preloadTag(preloadImg)}
 <link rel="stylesheet" href="/css/main.css?v=${cssV}">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}`;
 }
@@ -205,18 +216,18 @@ function footer() {
 </div>`;
 }
 
-function layout({ seo, path, body, noindex = !indexable, schema }) {
+function layout({ seo, path, body, noindex = !indexable, schema, preloadImg }) {
   return `<!doctype html>
 <html lang="${esc(site.lang)}">
 <head>
-${head({ ...seo, path, noindex, schema })}
+${head({ ...seo, path, noindex, schema, preloadImg })}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="d7-header" id="top">
 	<div class="d7-wrap d7-header__in">
-		<a class="d7-logo" href="/" rel="home"><img src="/img/logo.png" alt="${esc(site.name)}" width="241" height="76"></a>
+		<a class="d7-logo" href="/" rel="home"><img src="${esc(logoImg.src)}" alt="${esc(logoImg.alt)}" width="241" height="76"></a>
 		<button class="d7-burger" aria-expanded="false" aria-controls="d7-nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
 		<nav class="d7-nav" id="d7-nav" aria-label="Primary">
 			${nav()}
@@ -241,7 +252,7 @@ const crumbs = (chain) =>
     .join('')}</ol></nav>`;
 
 const innerPage = (title, html, chain) =>
-  `<section class="d7-pagehead"><div class="d7-wrap">${chain ? crumbs(chain) : ''}<h1>${esc(title)}</h1></div></section>
+  `<section class="d7-pagehead">${pageHeadImg ? picture(pageHeadImg, { cls: 'd7-bg', eager: false }).replace('loading="lazy"', 'loading="eager"') : ''}<div class="d7-wrap">${chain ? crumbs(chain) : ''}<h1>${esc(title)}</h1></div></section>
 <section class="d7-section"><div class="d7-wrap d7-content">
 ${html}
 </div></section>`;
@@ -259,6 +270,7 @@ write('index.html', layout({
   seo: home.seo,
   path: '/',
   body: renderHome(home, programs, site, reviews),
+  preloadImg: homeHeroImg,
   schema: ld([
     websiteEntity(),
     academyEntity(),

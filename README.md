@@ -25,7 +25,8 @@ npm run preview      # http://localhost:8080
 | What | File |
 |---|---|
 | Site name, nav, footer, phone/email/address/hours, social links | `content/site.json` |
-| Home page text, offers, steps, FAQs | `content/home.json` |
+| **Whole Home page** (text, buttons and links, images, section order, show/hide sections, FAQs). Start with the `_help` notes at the top. | `content/home.json` |
+| Logo, favicon, social preview and inner-page banner images | `content/site.json` → `images` |
 | Programs and fees (feeds the Home tables and the Programs page) | `content/programs.json` |
 | Programs / Coaches / Facilities / Admissions / About / Contact / legal pages and their SEO title + description | `content/pages.mjs` |
 | Colours, layout | `static/css/main.css` |

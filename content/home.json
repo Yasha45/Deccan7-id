@@ -1,4 +1,20 @@
 {
+  "_help": [
+    "THIS FILE CONTROLS THE WHOLE HOME PAGE: text, buttons and links, images, and section order.",
+    "sections: the order of the page. Remove a name to hide that section. Allowed: hero, intro, steps, reviews, programs, faq.",
+    "Buttons look like { \"label\": \"Book Free Trial\", \"link\": \"\", \"icon\": \"phone-call\", \"style\": \"yellow\" }. Leave link empty to use the WhatsApp link from site.json (cta). Otherwise use /page/, #section, https://..., mailto: or tel:. style: yellow, red or orange. icon is optional (a name from content/icons).",
+    "Images look like { \"src\": \"/img/photo.jpg\", \"webp\": \"/img/photo.webp\", \"alt\": \"what the photo shows\" }. Put the files in static/img/ first. webp is optional. Use \"alt\": \"\" only for purely decorative images. Size is read from the file. Keep each image under 200 KB.",
+    "hero.image is the big background photo. intro.image and programs.image are optional photos (set to null for none). hero.kpisDraft holds unverified numbers: copy real values into hero.kpis to show the stats row.",
+    "The programs table comes from programs.json (it also feeds the sport pages)."
+  ],
+  "sections": [
+    "hero",
+    "intro",
+    "steps",
+    "reviews",
+    "programs",
+    "faq"
+  ],
   "seo": {
     "title": "Deccan7 Sports Academy | Cricket, Football & Badminton",
     "description": "Deccan7 Sports Academy offers certified coaching in cricket, football, badminton and athletics for ages 5+. Book a free trial session today."
@@ -6,6 +22,19 @@
   "hero": {
     "pill": "Deccan7 Sports Academy",
     "h1": "Sports Academy – Train Like a Champion at Deccan7",
+    "image": {
+      "src": "/img/hero.jpg",
+      "webp": "/img/hero.webp",
+      "alt": ""
+    },
+    "buttons": [
+      {
+        "label": "Book Free Trial",
+        "link": "",
+        "icon": "phone-call",
+        "style": "yellow"
+      }
+    ],
     "kpis": [],
     "kpisDraft": [
       {
@@ -24,8 +53,7 @@
         "value": "100%",
         "label": "Dedication"
       }
-    ],
-    "_note": "kpis are hidden until the numbers are verified. Copy real values from kpisDraft into kpis to show the stats row."
+    ]
   },
   "intro": {
     "h2": "Sports Academy – Professional Coaching for Young Athletes",
@@ -33,21 +61,34 @@
       "Love sport? Then the thrill of improving every week, playing in a team and competing is something you have definitely thought about. At Deccan7, your child can start training in minutes and build skills that last.",
       "We are a trusted neighbourhood academy. You choose the sport, and we place your child in the right batch with certified coaches and a safe, supportive environment."
     ],
+    "image": null,
     "offers": [
       {
         "icon": "cricket",
         "label": "Admission Offer",
-        "text": "15% Off + Free Kit on Annual Enrolment"
+        "text": "15% Off + Free Kit on Annual Enrolment",
+        "button": {
+          "label": "Enrol Now",
+          "link": ""
+        }
       },
       {
         "icon": "ball-football",
         "label": "Sibling Offer",
-        "text": "10% Off for the Second Child"
+        "text": "10% Off for the Second Child",
+        "button": {
+          "label": "Enrol Now",
+          "link": ""
+        }
       },
       {
         "icon": "feather",
         "label": "Multi-Sport Offer",
-        "text": "Add a 2nd Sport at 30% Off"
+        "text": "Add a 2nd Sport at 30% Off",
+        "button": {
+          "label": "Enrol Now",
+          "link": ""
+        }
       }
     ],
     "lead": "With Deccan7 you can:",
@@ -82,11 +123,18 @@
         "title": "Enrol & Start Training",
         "text": "Pick a batch, complete admission and begin training"
       }
-    ]
+    ],
+    "button": {
+      "label": "Book Free Trial",
+      "link": "",
+      "icon": "phone-call",
+      "style": "yellow"
+    }
   },
   "programs": {
     "h2": "Our Sports Programs",
     "lead": "We offer coaching across all the popular sports. Here is a complete overview of every program available at Deccan7.",
+    "image": null,
     "note": "All programs include certified coaching, a monthly progress report and access to academy facilities. Fees shown are sample values.",
     "supportTitle": "Student & Parent Support",
     "supportText": "Our support team is available during academy hours to help with admissions, fees and batch changes.",
@@ -126,7 +174,12 @@
       "Stay hydrated and eat well on training days",
       "Rest when injured and tell the coach early",
       "Balance sport with school and sleep"
-    ]
+    ],
+    "button": {
+      "label": "See every program in detail",
+      "link": "/programs/",
+      "style": "yellow"
+    }
   },
   "faq": {
     "h2": "Frequently Asked Questions",

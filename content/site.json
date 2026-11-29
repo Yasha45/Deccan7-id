@@ -101,5 +101,20 @@
     "url": "",
     "whatsappNumber": "",
     "message": "Hi! I would like to book a free trial at Deccan7 Sports Academy."
+  },
+  "images": {
+    "pageHead": {
+      "src": "/img/hero.jpg",
+      "webp": "/img/hero.webp",
+      "alt": ""
+    },
+    "logo": {
+      "src": "/img/logo.png",
+      "alt": "Deccan7 Sports Academy"
+    },
+    "logoSquare": "/img/logo-square.png",
+    "favicon": "/img/favicon.png",
+    "appleTouchIcon": "/img/apple-touch-icon.png",
+    "social": "/img/og.jpg"
   }
 }

@@ -12,6 +12,8 @@ npm run launch-check                    # same, but fails while any launch block
 In `content/site.json`: set `url` to the real domain, `indexable` to `true` (until then every page is `noindex` and robots.txt blocks crawlers, so the dummy site can't be indexed by accident), and `pricesVerified` to `true` only when the fees are real.
 
 ## 2. Where each fact goes
+**Images:** put the file in `static/img/` (resize and compress first, under 200 KB), then reference it as `{ "src": "/img/photo.jpg", "webp": "/img/photo.webp", "alt": "what the photo shows" }`. Brand images (logo, favicon, social preview, banner on inner pages) are in `site.json` → `images`. The build reads the size itself, and stops with a plain message if a file, alt text or link is wrong.
+
 | Fact | File / field | Appears in |
 |---|---|---|
 | Where every "Book Free Trial" / "Enrol Now" / "Chat on WhatsApp" button goes | `site.json` → `cta` (`url` for your own link, or `whatsappNumber` like `919876543210` + `message`) | all buttons and the whole offer cards on Home |
@@ -21,7 +23,7 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 | Extra sport FAQs, custom title/description | `programs.json` → `faq`, `seoTitle`, `seoDescription` | that sport's page |
 | Coaches (name, sport, bio, credentials) | `coaches.json` (set `"verified": true` once real) | Coaches page; `Person` markup only when verified |
 | Parent reviews (real ones only) | `reviews.json` (set `"verified": true`) | Home "What Parents Say" + rating markup |
-| Home page text and FAQs | `home.json` | Home (visible Q&A; FAQ markup is also emitted but Google no longer shows FAQ rich results, so the value is the visible text) |
+| **Everything on the Home page:** text, buttons (label + link + icon), hero and section images, section order, show/hide a section, SEO title/description. Read the `_help` block at the top of the file. | `home.json` | Home (visible Q&A; FAQ markup is also emitted but Google no longer shows FAQ rich results, so the value is the visible text) |
 | Other pages and their title/description | `pages.mjs` | each page |
 
 ## 3. Writing rules that make pages rank and get quoted by AI answers
