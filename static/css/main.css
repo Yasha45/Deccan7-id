@@ -186,3 +186,32 @@ p{margin:0 0 1.2em}
 .d7-form__notice--ok{background:#ecfdf5;color:#065f46}
 .d7-form__notice--err{background:#fef2f2;color:#991b1b}
 .d7-footer .d7-btn--yellow{cursor:pointer}
+
+/* ---- Mobile fixes: no clipped text, clear borders ---- */
+h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
+.d7-table{border:2px solid #cbd5e1}
+.d7-table th,.d7-table td{border:1px solid #cbd5e1}
+.d7-table--two td:first-child{background:#f8fafc;font-weight:700;width:38%}
+.d7-table--two td{text-align:left}
+.d7-step{border:2px solid #cbd5e1}
+.d7-offer{border:2px solid #334155}
+
+@media (max-width:700px){
+	.d7-tablewrap{overflow:visible;margin:22px 0}
+	.d7-table:not(.d7-table--two){min-width:0;border:0}
+	.d7-table:not(.d7-table--two) thead{position:absolute;left:-9999px}
+	.d7-table:not(.d7-table--two),
+	.d7-table:not(.d7-table--two) tbody,
+	.d7-table:not(.d7-table--two) tr,
+	.d7-table:not(.d7-table--two) td{display:block;width:100%}
+	/* each program becomes a bordered card */
+	.d7-table:not(.d7-table--two) tr{border:2px solid #cbd5e1;border-radius:8px;margin-bottom:14px;overflow:hidden;background:#fff!important}
+	.d7-table:not(.d7-table--two) td{display:flex;justify-content:space-between;gap:16px;text-align:right;border:0;border-bottom:1px solid #e2e8f0;padding:10px 14px}
+	.d7-table:not(.d7-table--two) td:last-child{border-bottom:0}
+	.d7-table:not(.d7-table--two) td::before{content:attr(data-label);font-weight:700;color:var(--grey);text-align:left;flex:0 0 auto}
+	.d7-table:not(.d7-table--two) td:first-child{background:var(--navy);color:#fff;font-size:16px;justify-content:center;text-align:center}
+	.d7-table:not(.d7-table--two) td:first-child::before{display:none}
+	/* two-column detail tables stay as tables, just wrap properly */
+	.d7-table--two th,.d7-table--two td{padding:10px;word-break:break-word}
+	.d7-table--two td:first-child{width:40%}
+}
