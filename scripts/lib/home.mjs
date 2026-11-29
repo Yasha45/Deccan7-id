@@ -1,12 +1,12 @@
 // Home page sections (port of the theme's inc/home.php).
-import { esc, programsTable } from './blocks.mjs';
+import { esc, icon, programsTable } from './blocks.mjs';
 
 export function renderHome(home, programs, site) {
   const cta = esc(site.ctaHref);
-  const book = (cls = '') => `<a class="d7-btn d7-btn--yellow${cls}" href="${cta}">📞 Book Free Trial</a>`;
+  const book = (cls = '') => `<a class="d7-btn d7-btn--yellow${cls}" href="${cta}">${icon('phone-call')}Book Free Trial</a>`;
   const table2 = (rows, head) =>
     `<div class="d7-tablewrap"><table class="d7-table d7-table--two"><thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead><tbody>${rows
-      .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`)
+      .map(([a, b, c]) => (c === undefined ? `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>` : `<tr><td>${icon(a)}${esc(b)}</td><td>${esc(c)}</td></tr>`))
       .join('')}</tbody></table></div>`;
   const bullets = (items) => `<ul class="d7-bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
@@ -31,7 +31,7 @@ export function renderHome(home, programs, site) {
 		${intro.offers
       .map(
         (o) => `<div class="d7-offer">
-			<div class="d7-offer__logo"><span>${esc(o.icon)}</span></div>
+			<div class="d7-offer__logo"><span>${icon(o.icon)}</span></div>
 			<div class="d7-offer__text"><small>${esc(o.label)}</small><strong>${esc(o.text)}</strong></div>
 			<a class="d7-btn d7-btn--orange" href="${cta}">Enrol Now</a>
 		</div>`
@@ -47,7 +47,7 @@ export function renderHome(home, programs, site) {
 		<h2 class="d7-h2-gold">${esc(steps.h2)}</h2>
 		<p class="d7-center">${esc(steps.lead)}</p>
 		<div class="d7-cards3">${steps.items
-      .map((s) => `<div class="d7-step"><span class="d7-step__i">${esc(s.icon)}</span><span class="d7-tag">${esc(s.tag)}</span><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div>`)
+      .map((s) => `<div class="d7-step"><span class="d7-step__i">${icon(s.icon)}</span><span class="d7-tag">${esc(s.tag)}</span><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div>`)
       .join('')}</div>
 		<p class="d7-center">${book(' d7-btn--sm')}</p>
 	</div>
@@ -88,7 +88,7 @@ export function renderHome(home, programs, site) {
 </section>`;
 
   const faqHtml = `<section class="d7-section d7-faqs">
-	<div class="d7-wrap d7-narrow" style="max-width:840px;margin-left:auto;margin-right:auto">
+	<div class="d7-wrap d7-narrow">
 		${faq.items.map((f) => `<div class="d7-qa"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n\t\t')}
 	</div>
 </section>`;

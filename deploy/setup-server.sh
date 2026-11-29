@@ -23,6 +23,8 @@ chown -R "${SUDO_USER:-root}":"${SUDO_USER:-root}" /var/www/deccan7 /opt/deccan7
 [ -f /etc/deccan7/contact.env ] || { install -m 600 -o root -g root "$HERE/contact.env.example" /etc/deccan7/contact.env; echo ">> Edit /etc/deccan7/contact.env with your SMTP details"; }
 chmod 640 /etc/deccan7/contact.env; chgrp deccan7 /etc/deccan7/contact.env
 
+mkdir -p /etc/nginx/snippets
+install -m 644 "$HERE/security-headers.conf" /etc/nginx/snippets/deccan7-security.conf
 sed "s/example\.com/${DOMAIN}/g" "$HERE/nginx.conf" > /etc/nginx/sites-available/deccan7
 ln -sf /etc/nginx/sites-available/deccan7 /etc/nginx/sites-enabled/deccan7
 rm -f /etc/nginx/sites-enabled/default

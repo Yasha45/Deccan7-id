@@ -30,9 +30,6 @@ const hash = (f) => createHash('md5').update(readFileSync(join(out, f))).digest(
 const cssV = hash('css/main.css');
 const jsV = hash('js/main.js');
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap';
-
 function head({ title, description, path, noindex = false, schema }) {
   const url = abs(path);
   const img = abs('/img/og.jpg');
@@ -52,9 +49,8 @@ ${description ? `<meta property="og:description" content="${esc(description)}">`
 <meta property="og:image" content="${esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(img)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${FONTS}">
+<link rel="preload" href="/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/main.css?v=${cssV}">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}`;
 }

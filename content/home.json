@@ -35,17 +35,17 @@
     ],
     "offers": [
       {
-        "icon": "🏏",
+        "icon": "cricket",
         "label": "Admission Offer",
         "text": "15% Off + Free Kit on Annual Enrolment"
       },
       {
-        "icon": "⚽",
+        "icon": "ball-football",
         "label": "Sibling Offer",
         "text": "10% Off for the Second Child"
       },
       {
-        "icon": "🏸",
+        "icon": "feather",
         "label": "Multi-Sport Offer",
         "text": "Add a 2nd Sport at 30% Off"
       }
@@ -65,19 +65,19 @@
     "lead": "Joining Deccan7 is the simplest thing you will do today. Just follow these 3 steps:",
     "items": [
       {
-        "icon": "📞",
+        "icon": "phone-call",
         "tag": "Connect",
         "title": "Contact Our Team",
         "text": "Call or message us with your child’s age and favourite sport"
       },
       {
-        "icon": "⚡",
+        "icon": "bolt",
         "tag": "Try",
         "title": "Attend a Free Trial",
         "text": "Join a trial session and meet your coach, no commitment"
       },
       {
-        "icon": "🏃",
+        "icon": "run",
         "tag": "Start",
         "title": "Enrol & Start Training",
         "text": "Pick a batch, complete admission and begin training"
@@ -92,23 +92,28 @@
     "supportText": "Our support team is available during academy hours to help with admissions, fees and batch changes.",
     "support": [
       [
-        "🎓 Admissions Help",
+        "school",
+        "Admissions Help",
         "Guidance on choosing the right sport, batch and timings"
       ],
       [
-        "💳 Fee Support",
+        "credit-card",
+        "Fee Support",
         "Clear fee schedules with monthly, quarterly and annual options"
       ],
       [
-        "🔁 Batch Changes",
+        "repeat",
+        "Batch Changes",
         "Switch batches when school timings change"
       ],
       [
-        "📈 Progress Reports",
+        "trending-up",
+        "Progress Reports",
         "Monthly skill and fitness report for every student"
       ],
       [
-        "🩹 Injury & Safety",
+        "bandage",
+        "Injury & Safety",
         "First-aid trained staff at every session"
       ]
     ],

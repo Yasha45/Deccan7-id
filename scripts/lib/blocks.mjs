@@ -1,4 +1,17 @@
 // Small HTML helpers shared by the page templates and content/pages.mjs.
+import { readFileSync } from 'node:fs';
+const iconDir = new URL('../../content/icons/', import.meta.url);
+const iconCache = new Map();
+/** Inline SVG from content/icons/<name>.svg (Tabler Icons, MIT). Decorative: hidden from screen readers. */
+export const icon = (name) => {
+  if (!iconCache.has(name)) {
+    const raw = readFileSync(new URL(`${name}.svg`, iconDir), 'utf8');
+    const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<path stroke="none"[^>]*\/>/, '').trim();
+    iconCache.set(name, `<svg class="d7-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`);
+  }
+  return iconCache.get(name);
+};
+
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -13,8 +26,8 @@ export const button = (label, href, cls = 'd7-btn--yellow') =>
 export const cards = (items) =>
   `<div class="d7-cards3">${items
     .map(
-      ([icon, tag, title, text]) =>
-        `<div class="d7-step"><span class="d7-step__i">${esc(icon)}</span><span class="d7-tag">${esc(tag)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`
+      ([ic, tag, title, text]) =>
+        `<div class="d7-step"><span class="d7-step__i">${icon(ic)}</span><span class="d7-tag">${esc(tag)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`
     )
     .join('')}</div>`;
 

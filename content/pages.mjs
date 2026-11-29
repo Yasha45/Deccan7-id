@@ -25,9 +25,9 @@ export default [
     body:
       p('Our coaches are certified, experienced and committed to every student’s progress.') +
       cards([
-        ['🏏', 'Cricket', 'Coach Name', 'Head coach with 10+ years of experience. Profile to be added.'],
-        ['⚽', 'Football', 'Coach Name', 'Head coach with youth-league experience. Profile to be added.'],
-        ['🏸', 'Badminton', 'Coach Name', 'Head coach and former state-level player. Profile to be added.'],
+        ['cricket', 'Cricket', 'Coach Name', 'Head coach with 10+ years of experience. Profile to be added.'],
+        ['ball-football', 'Football', 'Coach Name', 'Head coach with youth-league experience. Profile to be added.'],
+        ['feather', 'Badminton', 'Coach Name', 'Head coach and former state-level player. Profile to be added.'],
       ]) +
       h2('Our coaching approach') +
       ul(['Technique first, then speed and power', 'Age-appropriate drills and workloads', 'Regular assessments and parent feedback', 'First-aid trained support staff']),
@@ -39,12 +39,12 @@ export default [
     body:
       p('Train in a safe, modern environment built for young athletes.') +
       cards([
-        ['🏏', 'Cricket', 'Turf and Matting Nets', 'Net lanes with bowling machines and match pitch.'],
-        ['⚽', 'Football', 'Floodlit Ground', 'Full-size ground for evening sessions.'],
-        ['🏸', 'Badminton', 'Indoor Courts', 'International-standard wooden courts.'],
-        ['🏀', 'Basketball', 'Indoor Court', 'Full-size court for training and games.'],
-        ['🏊', 'Swimming', 'Supervised Pool', 'Lifeguard-supervised pool for all levels.'],
-        ['💪', 'Fitness', 'Conditioning Gym', 'Strength and recovery area for athletes.'],
+        ['cricket', 'Cricket', 'Turf and Matting Nets', 'Net lanes with bowling machines and match pitch.'],
+        ['ball-football', 'Football', 'Floodlit Ground', 'Full-size ground for evening sessions.'],
+        ['feather', 'Badminton', 'Indoor Courts', 'International-standard wooden courts.'],
+        ['ball-basketball', 'Basketball', 'Indoor Court', 'Full-size court for training and games.'],
+        ['swimming', 'Swimming', 'Supervised Pool', 'Lifeguard-supervised pool for all levels.'],
+        ['barbell', 'Fitness', 'Conditioning Gym', 'Strength and recovery area for athletes.'],
       ]),
   },
   {
@@ -54,9 +54,9 @@ export default [
     body:
       p('Joining Deccan7 takes three simple steps.') +
       cards([
-        ['📞', 'Connect', 'Contact Our Team', 'Call or message us with your child’s age and favourite sport'],
-        ['⚡', 'Try', 'Attend a Free Trial', 'Join a trial session and meet your coach, no commitment'],
-        ['🏃', 'Start', 'Enrol & Start Training', 'Pick a batch, complete admission and begin training'],
+        ['phone-call', 'Connect', 'Contact Our Team', 'Call or message us with your child’s age and favourite sport'],
+        ['bolt', 'Try', 'Attend a Free Trial', 'Join a trial session and meet your coach, no commitment'],
+        ['run', 'Start', 'Enrol & Start Training', 'Pick a batch, complete admission and begin training'],
       ]) +
       h2('Current offers') +
       ul(['Admission offer: 15% off + free kit on annual enrolment', 'Sibling offer: 10% off for the second child', 'Multi-sport offer: add a second sport at 30% off']) +
@@ -71,9 +71,9 @@ export default [
       h2('Our mission') +
       p('To build confident players and good people through quality coaching, fitness and sportsmanship.') +
       cards([
-        ['🎓', 'Coaches', 'Certified Coaches', 'Experienced, certified and patient with every age group.'],
-        ['🏟️', 'Facilities', 'Modern Facilities', 'Grounds, courts and a conditioning gym.'],
-        ['🛡️', 'Safety', 'Safe Sessions', 'Supervised training with first-aid trained staff.'],
+        ['certificate', 'Coaches', 'Certified Coaches', 'Experienced, certified and patient with every age group.'],
+        ['building-stadium', 'Facilities', 'Modern Facilities', 'Grounds, courts and a conditioning gym.'],
+        ['shield-check', 'Safety', 'Safe Sessions', 'Supervised training with first-aid trained staff.'],
       ]),
   },
   {

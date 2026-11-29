@@ -13,7 +13,7 @@ public/       Build output (git-ignored). This is what nginx serves.
 legacy-wordpress/   The old theme and export files, kept for reference. Safe to delete once you are live.
 ```
 
-Requires Node 20+.
+Requires Node 20+. Fonts (Roboto, Inter, SIL OFL) are self-hosted in `static/fonts/`, so the site makes no third-party requests. `npm run preview` sends the same security headers (including a strict Content-Security-Policy) as production, so anything that would be blocked shows up locally.
 
 ## Work on it locally
 ```bash
@@ -30,6 +30,7 @@ npm run preview      # http://localhost:8080
 | Programs and fees (feeds the Home tables and the Programs page) | `content/programs.json` |
 | Programs / Coaches / Facilities / Admissions / About / Contact / legal pages and their SEO title + description | `content/pages.mjs` |
 | Colours, layout | `static/css/main.css` |
+| Icons | `content/icons/*.svg` ([Tabler Icons](https://tabler.io/icons), MIT). Use the file name (e.g. `cricket`) as the `icon` value in the content files. |
 
 Contact details left empty in `site.json` show "to be added" on the Contact page, and social icons with an empty `url` are hidden.
 Edit, run `npm run build`, and redeploy.
@@ -53,6 +54,8 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 It builds the site with your real domain (canonical URLs, sitemap, Open Graph), uploads it to a new timestamped release folder, switches the `current` symlink atomically and restarts the contact service. The last 5 releases are kept; rollback = point `current` at an older folder. The deploy user needs passwordless `sudo systemctl restart deccan7-contact` (or deploy as root).
 
 **Contact form email.** Edit `/etc/deccan7/contact.env` on the server (SMTP host, user, password, `MAIL_TO`) and `sudo systemctl restart deccan7-contact`. Use a real SMTP account (Google Workspace, Zoho, Brevo, SES...) so mail is not marked as spam. Every enquiry is also appended to `/var/lib/deccan7/enquiries.jsonl`, so nothing is lost if email fails.
+
+**Security headers.** `deploy/security-headers.conf` is installed by `setup-server.sh`. After HTTPS works, uncomment the `Strict-Transport-Security` line in `/etc/nginx/snippets/deccan7-security.conf` and reload nginx. If you add an external script, font or embed later, allow its host in the CSP line.
 
 ## Moving from WordPress: checklist
 1. Set the real domain in `content/site.json` (`url`) and fill in phone, email, address, hours, social links.
