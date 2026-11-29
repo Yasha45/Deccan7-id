@@ -1,0 +1,16 @@
+{
+  "name": "deccan7-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deccan7 Sports Academy website: static site + contact form service",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "contact": "node server/contact.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

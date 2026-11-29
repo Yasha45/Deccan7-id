@@ -1,0 +1,20 @@
+[Unit]
+Description=Deccan7 contact form service
+After=network.target
+
+[Service]
+User=deccan7
+WorkingDirectory=/opt/deccan7-contact
+EnvironmentFile=/etc/deccan7/contact.env
+ExecStart=/usr/bin/node server/contact.mjs
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/deccan7
+
+[Install]
+WantedBy=multi-user.target

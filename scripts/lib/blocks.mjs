@@ -1,0 +1,38 @@
+// Small HTML helpers shared by the page templates and content/pages.mjs.
+export const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const p = (text) => `<p>${text}</p>`;
+export const h2 = (text) => `<h2>${text}</h2>`;
+export const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+
+export const button = (label, href, cls = 'd7-btn--yellow') =>
+  `<p><a class="d7-btn ${cls}" href="${esc(href)}">${esc(label)}</a></p>`;
+
+/** Three-up cards: [icon, tag, title, text]. */
+export const cards = (items) =>
+  `<div class="d7-cards3">${items
+    .map(
+      ([icon, tag, title, text]) =>
+        `<div class="d7-step"><span class="d7-step__i">${esc(icon)}</span><span class="d7-tag">${esc(tag)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`
+    )
+    .join('')}</div>`;
+
+export const programsTable = (programs) =>
+  `<div class="d7-tablewrap"><table class="d7-table"><thead><tr><th>Program</th><th>Sport</th><th>Age Group</th><th>Training</th><th>Monthly Fee</th></tr></thead><tbody>${programs
+    .map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.sport)}</td><td>${esc(x.age)}</td><td>${esc(x.days)}</td><td>${esc(x.fee)}</td></tr>`)
+    .join('')}</tbody></table></div>`;
+
+/** Contact form. Posts to the contact service (server/contact.mjs) via nginx at /api/contact. */
+export const contactForm = () => `
+<div id="form"></div>
+<p class="d7-form__notice d7-form__notice--ok" data-d7-notice="ok" hidden>Thank you! Your message has been sent. We will get back to you soon.</p>
+<p class="d7-form__notice d7-form__notice--err" data-d7-notice="error" hidden>Sorry, something went wrong. Please check your details and try again.</p>
+<form class="d7-form" method="post" action="/api/contact">
+  <p class="d7-form__hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+  <p><label for="d7-name">Name <span>(required)</span></label><input id="d7-name" type="text" name="name" required maxlength="100" autocomplete="name"></p>
+  <p><label for="d7-email">Email <span>(required)</span></label><input id="d7-email" type="email" name="email" required maxlength="120" autocomplete="email"></p>
+  <p><label for="d7-phone">Phone</label><input id="d7-phone" type="tel" name="phone" maxlength="30" autocomplete="tel"></p>
+  <p><label for="d7-message">Message</label><textarea id="d7-message" name="message" rows="6" maxlength="3000"></textarea></p>
+  <p><button type="submit" class="d7-btn d7-btn--yellow">Send Message</button></p>
+</form>`;

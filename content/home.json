@@ -1,0 +1,83 @@
+{
+  "seo": {
+    "title": "Deccan7 Sports Academy | Cricket, Football & Badminton Coaching",
+    "description": "Deccan7 Sports Academy offers certified coaching in cricket, football, badminton and athletics for ages 5+. Book a free trial session today."
+  },
+  "hero": {
+    "pill": "Deccan7 Sports Academy",
+    "h1": "Sports Academy – Train Like a Champion at Deccan7",
+    "kpis": [
+      { "value": "1000+", "label": "Students" },
+      { "value": "5*", "label": "Ratings" },
+      { "value": "10+", "label": "Years" },
+      { "value": "100%", "label": "Dedication" }
+    ]
+  },
+  "intro": {
+    "h2": "Sports Academy – Professional Coaching for Young Athletes",
+    "paragraphs": [
+      "Love sport? Then the thrill of improving every week, playing in a team and competing is something you have definitely thought about. At Deccan7, your child can start training in minutes and build skills that last.",
+      "We are a trusted neighbourhood academy. You choose the sport, and we place your child in the right batch with certified coaches and a safe, supportive environment."
+    ],
+    "offers": [
+      { "icon": "🏏", "label": "Admission Offer", "text": "15% Off + Free Kit on Annual Enrolment" },
+      { "icon": "⚽", "label": "Sibling Offer", "text": "10% Off for the Second Child" },
+      { "icon": "🏸", "label": "Multi-Sport Offer", "text": "Add a 2nd Sport at 30% Off" }
+    ],
+    "lead": "With Deccan7 you can:",
+    "bullets": [
+      "Train in cricket, football, badminton, athletics and more",
+      "Join age-wise and skill-wise batches",
+      "Learn from certified, experienced coaches",
+      "Get monthly progress reports for parents",
+      "Prepare for tournaments and selection trials",
+      "Use modern grounds, courts and a conditioning gym"
+    ]
+  },
+  "steps": {
+    "h2": "How to Join Deccan7 Sports Academy?",
+    "lead": "Joining Deccan7 is the simplest thing you will do today. Just follow these 3 steps:",
+    "items": [
+      { "icon": "📞", "tag": "Connect", "title": "Contact Our Team", "text": "Call or message us with your child’s age and favourite sport" },
+      { "icon": "⚡", "tag": "Try", "title": "Attend a Free Trial", "text": "Join a trial session and meet your coach, no commitment" },
+      { "icon": "🏃", "tag": "Start", "title": "Enrol & Start Training", "text": "Pick a batch, complete admission and begin training" }
+    ]
+  },
+  "programs": {
+    "h2": "Our Sports Programs",
+    "lead": "We offer coaching across all the popular sports. Here is a complete overview of every program available at Deccan7.",
+    "note": "All programs include certified coaching, a monthly progress report and access to academy facilities. Fees shown are sample values.",
+    "supportTitle": "Student & Parent Support",
+    "supportText": "Our support team is available during academy hours to help with admissions, fees and batch changes.",
+    "support": [
+      ["🎓 Admissions Help", "Guidance on choosing the right sport, batch and timings"],
+      ["💳 Fee Support", "Clear fee schedules with monthly, quarterly and annual options"],
+      ["🔁 Batch Changes", "Switch batches when school timings change"],
+      ["📈 Progress Reports", "Monthly skill and fitness report for every student"],
+      ["🩹 Injury & Safety", "First-aid trained staff at every session"]
+    ],
+    "supportAfter": "When your child joins Deccan7, we share helpline numbers so you are never stuck without support.",
+    "safetyTitle": "Safety & Wellbeing:",
+    "safetyText": "Sport should always be fun and within a child’s limits. Please keep these points in mind:",
+    "safety": [
+      "Complete a basic health check before starting intense training",
+      "Always warm up and cool down with the coach",
+      "Stay hydrated and eat well on training days",
+      "Rest when injured and tell the coach early",
+      "Balance sport with school and sleep"
+    ]
+  },
+  "faq": {
+    "h2": "Frequently Asked Questions",
+    "lead": "Get quick answers to commonly asked questions about Deccan7 Sports Academy.",
+    "items": [
+      { "q": "Who can join Deccan7 Sports Academy?", "a": "Children and young adults from age 5 upwards, from complete beginners to players preparing for competitive trials. Batches are grouped by age and skill level." },
+      { "q": "Do you offer a trial class?", "a": "Yes. Every new student can attend one free trial session in the sport of their choice before enrolling." },
+      { "q": "What should my child bring on the first day?", "a": "Sports shoes, comfortable kit, a water bottle and a towel. Sport-specific equipment is available to use at the academy during trials." },
+      { "q": "Are the coaches certified?", "a": "All head coaches hold recognised certifications and are supported by fitness and first-aid trained staff." },
+      { "q": "Can parents watch the sessions?", "a": "Yes. There is a parents’ gallery at every facility, and we share monthly progress reports for each student." },
+      { "q": "How do I contact the academy?", "a": "Use the contact page, call the front desk, or visit during training hours. Our team usually replies within one working day." },
+      { "q": "Can my child learn more than one sport?", "a": "Yes. Students can add a second sport at a discounted fee, with batches planned so timings do not clash." }
+    ]
+  }
+}

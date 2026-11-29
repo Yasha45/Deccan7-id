@@ -1,0 +1,98 @@
+// Home page sections (port of the theme's inc/home.php).
+import { esc, programsTable } from './blocks.mjs';
+
+export function renderHome(home, programs, site) {
+  const cta = esc(site.ctaHref);
+  const book = (cls = '') => `<a class="d7-btn d7-btn--yellow${cls}" href="${cta}">📞 Book Free Trial</a>`;
+  const table2 = (rows, head) =>
+    `<div class="d7-tablewrap"><table class="d7-table d7-table--two"><thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead><tbody>${rows
+      .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`)
+      .join('')}</tbody></table></div>`;
+  const bullets = (items) => `<ul class="d7-bullets">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+
+  const { hero, intro, steps, programs: pr, faq } = home;
+
+  const heroHtml = `<section class="d7-hero">
+	<div class="d7-wrap">
+		<span class="d7-pill">${esc(hero.pill)}</span>
+		<h1>${esc(hero.h1)}</h1>
+		<p class="d7-hero__btns">
+			${book()}
+			<a class="d7-btn d7-btn--red" href="#programs">View Programs</a>
+		</p>
+		<div class="d7-kpis">${hero.kpis.map((k) => `<div><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></div>`).join('')}</div>
+	</div>
+</section>`;
+
+  const introHtml = `<section class="d7-section d7-intro">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-poppins">${esc(intro.h2)}</h2>
+		<p class="d7-center">${intro.paragraphs.map(esc).join('<br>')}</p>
+		${intro.offers
+      .map(
+        (o) => `<div class="d7-offer">
+			<div class="d7-offer__logo"><span>${esc(o.icon)}</span></div>
+			<div class="d7-offer__text"><small>${esc(o.label)}</small><strong>${esc(o.text)}</strong></div>
+			<div class="d7-offer__rate">4.9<small>/5</small></div>
+			<a class="d7-btn d7-btn--orange" href="${cta}">Enrol Now</a>
+		</div>`
+      )
+      .join('\n\t\t')}
+		<p>${esc(intro.lead)}</p>
+		${bullets(intro.bullets)}
+	</div>
+</section>`;
+
+  const stepsHtml = `<section class="d7-section d7-steps">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-gold">${esc(steps.h2)}</h2>
+		<p class="d7-center">${esc(steps.lead)}</p>
+		<div class="d7-cards3">${steps.items
+      .map((s) => `<div class="d7-step"><span class="d7-step__i">${esc(s.icon)}</span><span class="d7-tag">${esc(s.tag)}</span><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div>`)
+      .join('')}</div>
+		<p class="d7-center">${book(' d7-btn--sm')}</p>
+	</div>
+</section>`;
+
+  const programsHtml = `<section class="d7-section d7-programs" id="programs">
+	<div class="d7-wrap">
+		<h2 class="d7-h2-black">${esc(pr.h2)}</h2>
+		<p class="d7-center">${esc(pr.lead)}</p>
+		${programsTable(programs).replace('<div class="d7-tablewrap">', '<div class="d7-tablewrap" tabindex="0" role="region" aria-label="Programs overview">')}
+		<p class="d7-note">${esc(pr.note)}</p>
+		${programs
+      .map(
+        (x, i) => `<h3 class="d7-h3">${i + 1}. ${esc(x.name)}</h3>
+		${i % 3 === 0 ? `<p class="d7-center">${book(' d7-btn--sm')}</p>` : ''}
+		<p>${esc(x.about)}</p>
+		${table2(
+      [['Age Group', x.age], ['Training Days', x.days], ['Batch Timing', x.timing], ['Highlight', x.highlight], ['Monthly Fee', x.fee]],
+      ['Feature', 'Details']
+    )}`
+      )
+      .join('\n\t\t')}
+		<h3 class="d7-h3">${esc(pr.supportTitle)}</h3>
+		<p>${esc(pr.supportText)}</p>
+		${table2(pr.support, ['Support Type', 'How We Help'])}
+		<p>${esc(pr.supportAfter)}</p>
+		<h3 class="d7-h3">${esc(pr.safetyTitle)}</h3>
+		<p>${esc(pr.safetyText)}</p>
+		${bullets(pr.safety)}
+	</div>
+</section>`;
+
+  const faqHead = `<section class="d7-faqhead">
+	<div class="d7-wrap">
+		<h2>${esc(faq.h2)}</h2>
+		<p>${esc(faq.lead)}</p>
+	</div>
+</section>`;
+
+  const faqHtml = `<section class="d7-section d7-faqs">
+	<div class="d7-wrap d7-narrow" style="max-width:840px;margin-left:auto;margin-right:auto">
+		${faq.items.map((f) => `<div class="d7-qa"><h4>${esc(f.q)}</h4><p>${esc(f.a)}</p></div>`).join('\n\t\t')}
+	</div>
+</section>`;
+
+  return [heroHtml, introHtml, stepsHtml, programsHtml, faqHead, faqHtml].join('\n');
+}
