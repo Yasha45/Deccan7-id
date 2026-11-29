@@ -1,7 +1,7 @@
 /* Self-hosted variable fonts (Roboto, Inter): one file per subset covers every weight */
 @font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/roboto-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/roboto-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-rupee.woff2") format("woff2");unicode-range:U+20B9}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/inter-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{
@@ -44,7 +44,7 @@ p{margin:0 0 1.2em}
 .d7-burger span{display:block;height:3px;background:var(--navy);margin:5px 0;border-radius:2px}
 
 /* Hero */
-.d7-hero{background:linear-gradient(rgba(0,34,102,.45),rgba(0,34,102,.45)),url(../img/hero.jpg) center/cover no-repeat,var(--navy-2);color:#fff;text-align:center;padding:84px 0 70px}
+.d7-hero{background:linear-gradient(rgba(0,34,102,.45),rgba(0,34,102,.45)),url(../img/hero.jpg) center/cover no-repeat,var(--navy-2);background:linear-gradient(rgba(0,34,102,.45),rgba(0,34,102,.45)),image-set(url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg")) center/cover no-repeat,var(--navy-2);color:#fff;text-align:center;padding:84px 0 70px}
 .d7-pill{display:inline-block;background:rgba(70,84,84,.75);color:var(--yellow);font-family:var(--f-head);font-size:18px;line-height:1;text-transform:uppercase;padding:14px 24px;border-radius:999px}
 .d7-hero h1{font-family:var(--f-head);font-size:60px;line-height:66px;font-weight:700;text-transform:uppercase;color:#fff;margin:30px 0 20px}
 .d7-hero__btns{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:0}
@@ -103,7 +103,7 @@ p{margin:0 0 1.2em}
 .d7-qa p{font-size:16px;line-height:1.7;color:var(--grey)}
 
 /* Inner pages */
-.d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);padding:56px 0;min-height:0;text-align:center}
+.d7-pagehead{background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),url(../img/hero.jpg) center/cover,var(--navy-2);background:linear-gradient(rgba(0,34,102,.6),rgba(0,34,102,.6)),image-set(url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg")) center/cover,var(--navy-2);padding:56px 0;min-height:0;text-align:center}
 .d7-pagehead h1{font-family:var(--f-head);font-weight:700;font-size:44px;text-transform:uppercase;color:#fff}
 .d7-content{max-width:1200px;font-size:17px}
 .d7-content>p,.d7-content>ul{max-width:900px}
@@ -227,3 +227,14 @@ h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
 .d7-offer__logo .d7-ico{width:46px;height:46px;color:var(--yellow)}
 .d7-table--two td .d7-ico{margin-right:.55em;color:var(--navy)}
 .d7-faqs .d7-narrow{max-width:840px;margin-inline:auto}
+
+/* ---- Breadcrumbs ---- */
+.d7-crumbs{margin:0 0 14px;font-size:14px}
+.d7-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.d7-crumbs li{color:#e2e8f0}
+.d7-crumbs li+li::before{content:"/";margin-right:6px;opacity:.7}
+.d7-crumbs a{color:#fff;text-underline-offset:3px}
+.d7-pagehead h1{margin:0}
+/* ---- Program detail blocks (Programs page) ---- */
+.d7-prog{scroll-margin-top:24px;margin-top:44px}
+.d7-prog h2{margin-top:0}

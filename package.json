@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "description": "Deccan7 Sports Academy website: static site + contact form service",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
-    "contact": "node server/contact.mjs"
+    "contact": "node server/contact.mjs",
+    "build:prod": "node scripts/build.mjs --production"
   },
   "dependencies": {
     "nodemailer": "^6.9.16"

@@ -16,7 +16,22 @@
     "phone": "",
     "email": "",
     "address": "",
-    "hours": ""
+    "hours": "",
+    "addressDetail": {
+      "streetAddress": "",
+      "addressLocality": "",
+      "addressRegion": "",
+      "postalCode": "",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": [],
+    "mapUrl": "",
+    "priceRange": "",
+    "areaServed": ""
   },
   "social": [
     {
@@ -64,10 +79,6 @@
       {
         "label": "Contact Us",
         "href": "/contact-us/"
-      },
-      {
-        "label": "Blog",
-        "href": "/blog/"
       }
     ],
     "legal": [

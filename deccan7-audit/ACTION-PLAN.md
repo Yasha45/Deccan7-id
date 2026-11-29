@@ -24,3 +24,18 @@
 
 ## Phase 4: Monitoring
 17. After launch: re-run `/seo audit` on the live domain (covers headers, redirects, AI-crawler matrix, field CWV); connect Search Console + GA4 for `seo-google`; set a drift baseline (`/seo drift baseline`) so regressions are caught on every deploy.
+
+---
+## Status update: build-side fixes completed
+Done and verified (page checks, JSON-LD parse, rendered in Chromium, no console errors):
+- Production build refuses the `example.com` placeholder (`npm run build:prod`, used by deploy.sh)
+- Titles/descriptions rewritten (all titles 33-54 chars, descriptions 140-155); About duplicate brand removed
+- Structured data: one linked entity graph (`@id`) on every page: WebSite, SportsActivityLocation (address/phone/hours/geo/price/sameAs fill in from `site.json`), WebPage/ContactPage, BreadcrumbList, FAQPage on Home, Service per program
+- Visible breadcrumbs on inner pages
+- Programs page now carries the ten full program write-ups (137 -> 594 words); Home keeps a summary (1173 -> 734 words), removing the duplicate content
+- Sitemap `<lastmod>` (last git change), `apple-touch-icon`, web manifest, `llms.txt`
+- Speed: hero served as WebP (70 KB -> 29 KB) and preloaded; the 85 KB Inter latin-ext font replaced by a 1 KB rupee-only subset
+- Empty Blog hidden (not built, not in sitemap/footer)
+- Answer-first summary sentences on Programs, Facilities, Admissions
+
+Still open (need input from you): items 1, 3, 4, 5, 12-16 above (location/contact facts, real coaches/fees/photos/legal text, per-sport pages, Google Business Profile, reviews).

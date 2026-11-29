@@ -7,7 +7,7 @@ TARGET="${1:?usage: deploy.sh user@server https://your-domain}"
 SITE_URL="${2:?usage: deploy.sh user@server https://your-domain}"
 cd "$(dirname "$0")/.."
 
-SITE_URL="$SITE_URL" npm run build
+SITE_URL="$SITE_URL" npm run build:prod
 REL="$(date +%Y%m%d%H%M%S)"
 BASE=/var/www/deccan7
 

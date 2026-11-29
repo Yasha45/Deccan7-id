@@ -1,7 +1,7 @@
 // Inner pages. Edit text here; run `npm run build` to regenerate the site.
 // `body` is raw HTML placed inside the page template. Home lives in home.json.
 import { readFileSync } from 'node:fs';
-import { p, h2, ul, button, cards, programsTable, contactForm } from '../scripts/lib/blocks.mjs';
+import { p, h2, ul, button, cards, programsTable, programDetails, contactForm } from '../scripts/lib/blocks.mjs';
 
 const programs = JSON.parse(readFileSync(new URL('./programs.json', import.meta.url)));
 const site = JSON.parse(readFileSync(new URL('./site.json', import.meta.url)));
@@ -13,15 +13,16 @@ export default [
   {
     slug: 'programs',
     title: 'Programs',
-    seo: { title: 'Sports Programs: Cricket, Football, Badminton', description: 'Explore Deccan7 sports programs: cricket, football, badminton and athletics coaching for ages 5+, with fees, schedules and a free trial.' },
+    seo: { title: 'Sports Programs & Fees – Deccan7 Sports Academy', description: 'Explore Deccan7 sports programs: cricket, football, badminton, athletics and more for ages 5+, with age groups, batch timings, fees and a free trial.' },
     body:
-      p('Structured coaching in popular sports, with batches grouped by age and skill level. Fees shown are sample values.') +
-      programsTable(programs) + trial,
+      p(`Deccan7 Sports Academy offers coaching in ${programs.length} sports (${programs.map((x) => x.sport.toLowerCase()).join(', ')}) for children and young adults from age 5 upwards, in batches grouped by age and skill level. Fees shown are sample values.`) +
+      programsTable(programs) +
+      programDetails(programs, site.ctaHref) + trial,
   },
   {
     slug: 'coaches',
     title: 'Coaches',
-    seo: { title: 'Certified Sports Coaches', description: 'Meet the certified coaches at Deccan7 and see how we train young athletes with technique-first coaching.' },
+    seo: { title: 'Certified Sports Coaches – Deccan7 Sports Academy', description: 'Meet the certified coaches at Deccan7 Sports Academy. Technique-first, age-appropriate coaching with regular assessments and parent feedback.' },
     body:
       p('Our coaches are certified, experienced and committed to every student’s progress.') +
       cards([
@@ -35,9 +36,9 @@ export default [
   {
     slug: 'facilities',
     title: 'Facilities',
-    seo: { title: 'Sports Facilities', description: 'Cricket nets, football ground, badminton courts and a conditioning gym: see the facilities at Deccan7.' },
+    seo: { title: 'Sports Facilities – Deccan7 Sports Academy', description: 'Cricket nets, a floodlit football ground, indoor badminton and basketball courts, a supervised pool and a conditioning gym at Deccan7 Sports Academy.' },
     body:
-      p('Train in a safe, modern environment built for young athletes.') +
+      p('Deccan7 trains players on cricket nets with bowling machines, a floodlit football ground, indoor badminton and basketball courts, a supervised pool and a conditioning gym, all built for young athletes.') +
       cards([
         ['cricket', 'Cricket', 'Turf and Matting Nets', 'Net lanes with bowling machines and match pitch.'],
         ['ball-football', 'Football', 'Floodlit Ground', 'Full-size ground for evening sessions.'],
@@ -50,9 +51,9 @@ export default [
   {
     slug: 'admissions',
     title: 'Admissions',
-    seo: { title: 'Admissions & Free Trial', description: 'Join Deccan7 in three simple steps: connect, try a free session and enrol. See current admission offers.' },
+    seo: { title: 'Admissions & Free Trial – Deccan7 Sports Academy', description: 'Join Deccan7 in three steps: contact us, attend a free trial session, then enrol and start training. See current admission, sibling and multi-sport offers.' },
     body:
-      p('Joining Deccan7 takes three simple steps.') +
+      p('To join Deccan7, contact the team, attend a free trial session with no commitment, then pick a batch and enrol. It takes three simple steps.') +
       cards([
         ['phone-call', 'Connect', 'Contact Our Team', 'Call or message us with your child’s age and favourite sport'],
         ['bolt', 'Try', 'Attend a Free Trial', 'Join a trial session and meet your coach, no commitment'],
@@ -65,7 +66,7 @@ export default [
   {
     slug: 'about-us',
     title: 'About Us',
-    seo: { title: 'About Deccan7 Sports Academy', description: 'Learn about Deccan7 Sports Academy: our mission, certified coaches and approach to developing young athletes.' },
+    seo: { title: 'About Us – Deccan7 Sports Academy', description: 'Deccan7 Sports Academy helps young athletes play, improve and compete. Learn about our mission, certified coaches, modern facilities and safe sessions.' },
     body:
       p('Deccan7 Sports Academy helps young athletes play, improve and compete in a supportive environment.') +
       h2('Our mission') +
@@ -79,7 +80,7 @@ export default [
   {
     slug: 'contact-us',
     title: 'Contact Us',
-    seo: { title: 'Contact Us', description: 'Contact Deccan7 Sports Academy to book a free trial or ask about admissions.' },
+    seo: { title: 'Contact Deccan7 Sports Academy – Book a Free Trial', description: 'Contact Deccan7 Sports Academy to book a free trial or ask about admissions, batches and fees. Send us a message and we reply within one working day.' },
     body:
       p('Reach out to book a free trial or ask about admissions.') +
       ul([contactLine('Phone', c.phone), contactLine('Email', c.email), contactLine('Address', c.address), contactLine('Hours', c.hours)]) +
@@ -88,26 +89,27 @@ export default [
   },
   {
     slug: 'blog',
+    draft: true, // hidden (not built, not in sitemap) until there are posts; remove this line to publish
     title: 'Blog',
-    seo: { title: 'Blog', description: 'News from Deccan7 Sports Academy: new batches, tournaments and admission offers.' },
+    seo: { title: 'Blog & News – Deccan7 Sports Academy', description: 'News from Deccan7 Sports Academy: new batches, tournaments, trial days and admission offers for young athletes in cricket, football and badminton.' },
     body: p('No posts yet. Check back soon for news on new batches, tournaments and admission offers.'),
   },
   {
     slug: 'privacy-policy',
     title: 'Privacy Policy',
-    seo: { title: 'Privacy Policy', description: 'How Deccan7 Sports Academy handles personal information.' },
+    seo: { title: 'Privacy Policy – Deccan7 Sports Academy', description: 'How Deccan7 Sports Academy collects, uses and protects the personal information of parents and students, and how to request access or deletion.' },
     body: p('We collect only the information needed to process admissions and communicate with parents and students. We do not sell personal data. Contact us to request access to, or deletion of, your information.'),
   },
   {
     slug: 'terms-conditions',
     title: 'Terms & Conditions',
-    seo: { title: 'Terms & Conditions', description: 'Terms and conditions for enrolling at Deccan7 Sports Academy.' },
+    seo: { title: 'Terms & Conditions – Deccan7 Sports Academy', description: 'Terms and conditions for enrolling at Deccan7 Sports Academy: academy rules, safety instructions, fee schedules and the fee transfer policy.' },
     body: p('By enrolling at Deccan7 you agree to follow academy rules, safety instructions and fee schedules shared at admission. Fees are non-transferable unless stated otherwise.'),
   },
   {
     slug: 'disclaimer',
     title: 'Disclaimer',
-    seo: { title: 'Disclaimer', description: 'Disclaimer for Deccan7 Sports Academy programs and activities.' },
+    seo: { title: 'Disclaimer – Deccan7 Sports Academy', description: 'Disclaimer for Deccan7 Sports Academy programs: sports carry an inherent risk of injury, and program details and fees are subject to change.' },
     body: p('Sports activity carries an inherent risk of injury. Parents and guardians should ensure students are medically fit to participate. Program details and fees are subject to change.'),
   },
 ];

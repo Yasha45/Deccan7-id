@@ -34,6 +34,10 @@ npm run preview      # http://localhost:8080
 Contact details left empty in `site.json` show "to be added" on the Contact page, and social icons with an empty `url` are hidden.
 Edit, run `npm run build`, and redeploy.
 
+**Local-SEO and structured data.** Fill in `contact.addressDetail`, `contact.geo`, `contact.openingHours` (e.g. `"Mo-Sa 06:00-20:00"`), `contact.priceRange`, `contact.areaServed`, `contact.mapUrl` and the `social` URLs in `content/site.json`. Anything filled in appears automatically in the JSON-LD (business address, phone, hours, map, social profiles) and in `llms.txt`; empty fields are left out.
+**Hidden pages.** A page with `draft: true` in `content/pages.mjs` is not built or listed in the sitemap (the Blog is hidden this way until it has posts).
+**Production builds.** `npm run build:prod` (used by `deploy.sh`) refuses to run while the domain is still `example.com`.
+
 ## Deploy to your VPS (Ubuntu/Debian, nginx)
 **One time, on the server** (as a sudo user):
 ```bash

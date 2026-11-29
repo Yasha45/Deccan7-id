@@ -59,17 +59,7 @@ export function renderHome(home, programs, site) {
 		<p class="d7-center">${esc(pr.lead)}</p>
 		${programsTable(programs).replace('<div class="d7-tablewrap">', '<div class="d7-tablewrap" tabindex="0" role="region" aria-label="Programs overview">')}
 		<p class="d7-note">${esc(pr.note)}</p>
-		${programs
-      .map(
-        (x, i) => `<h3 class="d7-h3">${i + 1}. ${esc(x.name)}</h3>
-		${i % 3 === 0 ? `<p class="d7-center">${book(' d7-btn--sm')}</p>` : ''}
-		<p>${esc(x.about)}</p>
-		${table2(
-      [['Age Group', x.age], ['Training Days', x.days], ['Batch Timing', x.timing], ['Highlight', x.highlight], ['Monthly Fee', x.fee]],
-      ['Feature', 'Details']
-    )}`
-      )
-      .join('\n\t\t')}
+		<p class="d7-center"><a class="d7-btn d7-btn--yellow d7-btn--sm" href="/programs/">See every program in detail</a></p>
 		<h3 class="d7-h3">${esc(pr.supportTitle)}</h3>
 		<p>${esc(pr.supportText)}</p>
 		${table2(pr.support, ['Support Type', 'How We Help'])}
