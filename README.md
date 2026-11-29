@@ -1,7 +1,7 @@
 # Deccan7 Sports Academy website
 
 A plain static site (no WordPress, no PHP, no database) plus a small Node service for the contact form.
-Clean URLs (`/programs/`, `/admissions/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
+Clean URLs (`/about-us/`, `/programs/cricket/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
 
 ```
 content/      All text and data  (site.json, home.json, programs.json, pages.mjs)
@@ -27,12 +27,12 @@ npm run preview      # http://localhost:8080
 | Site name, nav, footer, phone/email/address/hours, social links | `content/site.json` |
 | **Whole Home page** (text, buttons and links, images, section order, show/hide sections, FAQs). Start with the `_help` notes at the top. | `content/home.json` |
 | Logo, favicon, social preview and inner-page banner images | `content/site.json` → `images` |
-| Programs and fees (feeds the Home tables and the Programs page) | `content/programs.json` |
-| Programs / Coaches / Facilities / Admissions / About / Contact / legal pages and their SEO title + description | `content/pages.mjs` |
+| Programs and fees (feeds the Home table and the sport pages) | `content/programs.json` |
+| About / legal pages (and Blog, hidden) with their SEO title + description | `content/pages.mjs` |
 | Colours, layout | `static/css/main.css` |
 | Icons | `content/icons/*.svg` ([Tabler Icons](https://tabler.io/icons), MIT). Use the file name (e.g. `cricket`) as the `icon` value in the content files. |
 
-Contact details left empty in `site.json` show "to be added" on the Contact page, and social icons with an empty `url` are hidden.
+Social icons with an empty `url` are hidden.
 Edit, run `npm run build`, and redeploy.
 
 **Local-SEO and structured data.** Fill in `contact.addressDetail`, `contact.geo`, `contact.openingHours` (e.g. `"Mo-Sa 06:00-20:00"`), `contact.priceRange`, `contact.areaServed`, `contact.mapUrl` and the `social` URLs in `content/site.json`. Anything filled in appears automatically in the JSON-LD (business address, phone, hours, map, social profiles) and in `llms.txt`; empty fields are left out.

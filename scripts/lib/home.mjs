@@ -2,6 +2,7 @@
 // (+ the programs table from content/programs.json). See the "_help" block at the top of home.json.
 import { esc, icon, programsTable } from './blocks.mjs';
 import { resolveImage, picture } from './media.mjs';
+import { sportPath } from './sport.mjs';
 
 export const SECTION_NAMES = ['hero', 'intro', 'steps', 'reviews', 'programs', 'faq'];
 
@@ -105,7 +106,7 @@ export function renderHome(home, programs, site, reviews = { verified: false, it
 		<h2 class="d7-h2-black">${esc(p.h2)}</h2>
 		<p class="d7-center">${esc(p.lead)}</p>
 		${figure(p.image, 'programs')}
-		${programsTable(programs).replace('<div class="d7-tablewrap">', '<div class="d7-tablewrap" tabindex="0" role="region" aria-label="Programs overview">')}
+		${programsTable(programs, site.sportPages === false ? null : sportPath).replace('<div class="d7-tablewrap">', '<div class="d7-tablewrap" tabindex="0" role="region" aria-label="Programs overview">')}
 		<p class="d7-note">${esc(p.note)}</p>
 		${p.button ? `<p class="d7-center">${btn(p.button, 'programs.button', { size: 'sm' })}</p>` : ''}
 		<h3 class="d7-h3">${esc(p.supportTitle)}</h3>

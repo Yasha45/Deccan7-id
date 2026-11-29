@@ -25,7 +25,6 @@ const readJson = (f) => JSON.parse(readFileSync(join(root, 'content', f), 'utf8'
 const site = readJson('site.json');
 const programs = readJson('programs.json');
 const home = readJson('home.json');
-const coaches = readJson('coaches.json');
 const reviews = readJson('reviews.json');
 const indexable = site.indexable !== false;
 site.ctaHref = resolveCta(site);
@@ -143,12 +142,6 @@ const serviceEntity = (x) => {
     ...(site.pricesVerified && price ? { offers: { '@type': 'Offer', price, priceCurrency: 'INR', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' }, url: abs(sportPath(x)) } } : {}),
   };
 };
-const personEntities = () =>
-  coaches.filter((k) => k.verified).map((k) => clean({
-    '@type': 'Person', '@id': abs('/coaches/') + '#' + k.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    name: k.name, jobTitle: `${k.sport} Coach`, description: k.bio, knowsAbout: k.sport, worksFor: { '@id': ORG_ID },
-    hasCredential: (k.credentials || []).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
-  }));
 const ld = (graph) => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------- HTML shell ---------- */
@@ -228,10 +221,10 @@ ${head({ ...seo, path, noindex, schema, preloadImg })}
 <header class="d7-header" id="top">
 	<div class="d7-wrap d7-header__in">
 		<a class="d7-logo" href="/" rel="home"><img src="${esc(logoImg.src)}" alt="${esc(logoImg.alt)}" width="241" height="76"></a>
-		<button class="d7-burger" aria-expanded="false" aria-controls="d7-nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+		${site.nav.length ? `<button class="d7-burger" aria-expanded="false" aria-controls="d7-nav" aria-label="Toggle menu"><span></span><span></span><span></span></button>
 		<nav class="d7-nav" id="d7-nav" aria-label="Primary">
 			${nav()}
-		</nav>
+		</nav>` : ''}
 	</div>
 </header>
 <main id="main">
@@ -289,19 +282,15 @@ for (const pg of livePages) {
     pageEntity({ path, name: pg.seo.title, description: pg.seo.description, breadcrumb: true }),
     breadcrumbEntity(path, chain),
   ];
-  if (pg.slug === 'coaches') graph.push(...personEntities());
-  if (pg.slug === 'programs') {
-    graph.push({ '@type': 'ItemList', '@id': abs(path) + '#programs', name: 'Sports programs', itemListElement: programs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(sportPath(x)) })) });
-  }
   write(`${pg.slug}/index.html`, layout({ seo: pg.seo, path, body: innerPage(pg.title, pg.body, chain), schema: ld(graph) }));
   sitemap.push(path);
 }
 
-// One landing page per sport -> /programs/<sport>/ (generated from content/programs.json)
-for (const x of programs) {
+// One landing page per sport -> /programs/<sport>/ (generated from content/programs.json; off with site.json "sportPages": false)
+for (const x of site.sportPages === false ? [] : programs) {
   const path = sportPath(x);
   const m = sportMeta(x, site);
-  const chain = [{ name: 'Home', path: '/' }, { name: 'Programs', path: '/programs/' }, { name: x.sport, path }];
+  const chain = [{ name: 'Home', path: '/' }, { name: x.sport, path }];
   const graph = [
     websiteEntity(),
     pageEntity({ path, name: m.title, description: m.description, breadcrumb: true }),
@@ -358,7 +347,7 @@ write('llms.txt', `# ${site.name}
 ${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}
 
 ## Programs
-${programs.map((x) => `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`).join('\n')}
+${(site.sportPages === false ? [] : programs).map((x) => `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`).join('\n')}
 ${facts.length ? `\n## Contact\n${facts.map((f) => `- ${f}`).join('\n')}\n` : ''}`);
 
 console.log(`Built ${sitemap.length + 1} pages (${programs.length} sport pages) -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);

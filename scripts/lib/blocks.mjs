@@ -31,29 +31,9 @@ export const cards = (items) =>
     )
     .join('')}</div>`;
 
-export const programsTable = (programs) =>
+export const programsTable = (programs, linkFn) =>
   `<div class="d7-tablewrap"><table class="d7-table"><thead><tr><th>Program</th><th>Sport</th><th>Age Group</th><th>Training</th><th>Monthly Fee</th></tr></thead><tbody>${programs
-    .map((x) => `<tr><td data-label="Program">${esc(x.name)}</td><td data-label="Sport">${esc(x.sport)}</td><td data-label="Age Group">${esc(x.age)}</td><td data-label="Training">${esc(x.days)}</td><td data-label="Monthly Fee">${esc(x.fee)}</td></tr>`)
+    .map((x) => `<tr><td data-label="Program">${linkFn ? `<a href="${esc(linkFn(x))}">${esc(x.name)}</a>` : esc(x.name)}</td><td data-label="Sport">${esc(x.sport)}</td><td data-label="Age Group">${esc(x.age)}</td><td data-label="Training">${esc(x.days)}</td><td data-label="Monthly Fee">${esc(x.fee)}</td></tr>`)
     .join('')}</tbody></table></div>`;
 
 export const slugify = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-/** One section per program (used on /programs/). Anchors: /programs/#cricket etc. */
-export const programDetails = (programs, ctaHref) =>
-  programs
-    .map(
-      (x, i) => `<section class="d7-prog" id="${slugify(x.sport)}">
-<h2>${esc(x.name)}</h2>
-${i % 3 === 0 ? `<p><a class="d7-btn d7-btn--yellow d7-btn--sm" href="${esc(ctaHref)}">${icon('phone-call')}Book Free Trial</a></p>` : ''}
-<p>${esc(x.about)}</p>
-<p><a href="/programs/${slugify(x.sport)}/">${esc(x.sport)} coaching: full details and FAQs</a></p>
-<div class="d7-tablewrap"><table class="d7-table d7-table--two"><thead><tr><th>Feature</th><th>Details</th></tr></thead><tbody>
-<tr><td>Age Group</td><td>${esc(x.age)}</td></tr>
-<tr><td>Training Days</td><td>${esc(x.days)}</td></tr>
-<tr><td>Batch Timing</td><td>${esc(x.timing)}</td></tr>
-<tr><td>Highlight</td><td>${esc(x.highlight)}</td></tr>
-<tr><td>Monthly Fee</td><td>${esc(x.fee)}</td></tr>
-</tbody></table></div>
-</section>`
-    )
-    .join('\n');

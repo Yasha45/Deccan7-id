@@ -12,7 +12,6 @@ const strict = process.argv.includes('--strict');
 const readJson = (f) => JSON.parse(readFileSync(join(root, 'content', f), 'utf8'));
 const site = readJson('site.json');
 const reviews = readJson('reviews.json');
-const coaches = readJson('coaches.json');
 
 const errors = [], warns = [], blockers = [], infos = [];
 const E = (page, msg) => errors.push(`${page}: ${msg}`);
@@ -123,9 +122,8 @@ if (!(c.geo && c.geo.latitude != null)) B('Map coordinates missing (contact.geo.
 if (!site.social.some((s) => s.url)) B('No social profile URLs (site.json -> social). They become "sameAs" links that help search and AI tools confirm who you are.');
 if (!c.priceRange) B('priceRange is empty (e.g. "₹₹").');
 if (!site.pricesVerified) B('"pricesVerified" is false: fees are NOT published as structured-data prices. Set true once the fees in programs.json are real.');
-if (!coaches.some((k) => k.verified)) B('No coach is marked "verified": true in content/coaches.json, so no Person markup is published. Add real names/credentials.');
 if (!reviews.verified) infos.push('Reviews are off (content/reviews.json "verified": false). Add real parent reviews and set it true to show them and publish rating markup. Never use invented reviews.');
-const PLACEHOLDERS = ['Coach Name', 'to be added', 'Profile to be added', 'sample values'];
+const PLACEHOLDERS = ['to be added', 'sample values'];
 for (const ph of PLACEHOLDERS) {
   const where = pages.filter((p) => text(p.html).includes(ph)).map((p) => p.url);
   if (where.length) B(`Placeholder text "${ph}" still appears on: ${where.join(', ')}`);

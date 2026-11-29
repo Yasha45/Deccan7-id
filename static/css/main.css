@@ -259,3 +259,5 @@ a.d7-offer:hover .d7-btn{filter:brightness(.95)}
 /* Optional section photo */
 .d7-figure{margin:28px auto;max-width:1200px}
 .d7-figure img{display:block;width:100%;height:auto;border-radius:8px}
+
+.d7-table td a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}

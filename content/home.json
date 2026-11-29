@@ -4,7 +4,7 @@
     "sections: the order of the page. Remove a name to hide that section. Allowed: hero, intro, steps, reviews, programs, faq.",
     "Buttons look like { \"label\": \"Book Free Trial\", \"link\": \"\", \"icon\": \"phone-call\", \"style\": \"yellow\" }. Leave link empty to use the WhatsApp link from site.json (cta). Otherwise use /page/, #section, https://..., mailto: or tel:. style: yellow, red or orange. icon is optional (a name from content/icons).",
     "Images look like { \"src\": \"/img/photo.jpg\", \"webp\": \"/img/photo.webp\", \"alt\": \"what the photo shows\" }. Put the files in static/img/ first. webp is optional. Use \"alt\": \"\" only for purely decorative images. Size is read from the file. Keep each image under 200 KB.",
-    "hero.image is the big background photo. intro.image and programs.image are optional photos (set to null for none). hero.kpisDraft holds unverified numbers: copy real values into hero.kpis to show the stats row.",
+    "The programs table comes from programs.json (it also feeds the sport pages). Each row links to its sport page unless site.json has \"sportPages\": false.",
     "The programs table comes from programs.json (it also feeds the sport pages)."
   ],
   "sections": [
@@ -175,11 +175,7 @@
       "Rest when injured and tell the coach early",
       "Balance sport with school and sleep"
     ],
-    "button": {
-      "label": "See every program in detail",
-      "link": "/programs/",
-      "style": "yellow"
-    }
+    "button": null
   },
   "faq": {
     "h2": "Frequently Asked Questions",
@@ -207,7 +203,7 @@
       },
       {
         "q": "How do I contact the academy?",
-        "a": "Use the contact page, call the front desk, or visit during training hours. Our team usually replies within one working day."
+        "a": "Message us on WhatsApp, call the front desk, or visit during training hours. Our team usually replies within one working day."
       },
       {
         "q": "Can my child learn more than one sport?",

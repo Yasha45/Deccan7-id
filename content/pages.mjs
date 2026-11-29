@@ -1,63 +1,8 @@
 // Inner pages. Edit text here; run `npm run build` to regenerate the site.
 // `body` is raw HTML placed inside the page template. Home lives in home.json.
-import { readFileSync } from 'node:fs';
-import { p, h2, ul, button, cards, programsTable, programDetails } from '../scripts/lib/blocks.mjs';
-import { resolveCta } from '../scripts/lib/cta.mjs';
+import { p, h2, ul, cards } from '../scripts/lib/blocks.mjs';
 
-const programs = JSON.parse(readFileSync(new URL('./programs.json', import.meta.url)));
-const coaches = JSON.parse(readFileSync(new URL('./coaches.json', import.meta.url)));
-const site = JSON.parse(readFileSync(new URL('./site.json', import.meta.url)));
-const trial = button('Book a Free Trial', resolveCta(site));
 export default [
-  {
-    slug: 'programs',
-    title: 'Programs',
-    seo: { title: 'Sports Programs & Fees – Deccan7 Sports Academy', description: 'Explore Deccan7 sports programs: cricket, football, badminton, athletics and more for ages 5+, with age groups, batch timings, fees and a free trial.' },
-    body:
-      p(`Deccan7 Sports Academy offers coaching in ${programs.length} sports (${programs.map((x) => x.sport.toLowerCase()).join(', ')}) for children and young adults from age 5 upwards, in batches grouped by age and skill level. Fees shown are sample values.`) +
-      programsTable(programs) +
-      programDetails(programs, resolveCta(site)) + trial,
-  },
-  {
-    slug: 'coaches',
-    title: 'Coaches',
-    seo: { title: 'Certified Sports Coaches – Deccan7 Sports Academy', description: 'Meet the certified coaches at Deccan7 Sports Academy. Technique-first, age-appropriate coaching with regular assessments and parent feedback.' },
-    body:
-      p('Our coaches are certified, experienced and committed to every student’s progress.') +
-      cards(coaches.map((k) => [k.icon, k.sport, k.name, k.bio])) +
-      h2('Our coaching approach') +
-      ul(['Technique first, then speed and power', 'Age-appropriate drills and workloads', 'Regular assessments and parent feedback', 'First-aid trained support staff']),
-  },
-  {
-    slug: 'facilities',
-    title: 'Facilities',
-    seo: { title: 'Sports Facilities – Deccan7 Sports Academy', description: 'Cricket nets, a floodlit football ground, indoor badminton and basketball courts, a supervised pool and a conditioning gym at Deccan7 Sports Academy.' },
-    body:
-      p('Deccan7 trains players on cricket nets with bowling machines, a floodlit football ground, indoor badminton and basketball courts, a supervised pool and a conditioning gym, all built for young athletes.') +
-      cards([
-        ['cricket', 'Cricket', 'Turf and Matting Nets', 'Net lanes with bowling machines and match pitch.'],
-        ['ball-football', 'Football', 'Floodlit Ground', 'Full-size ground for evening sessions.'],
-        ['feather', 'Badminton', 'Indoor Courts', 'International-standard wooden courts.'],
-        ['ball-basketball', 'Basketball', 'Indoor Court', 'Full-size court for training and games.'],
-        ['swimming', 'Swimming', 'Supervised Pool', 'Lifeguard-supervised pool for all levels.'],
-        ['barbell', 'Fitness', 'Conditioning Gym', 'Strength and recovery area for athletes.'],
-      ]),
-  },
-  {
-    slug: 'admissions',
-    title: 'Admissions',
-    seo: { title: 'Admissions & Free Trial – Deccan7 Sports Academy', description: 'Join Deccan7 in three steps: contact us, attend a free trial session, then enrol and start training. See current admission, sibling and multi-sport offers.' },
-    body:
-      p('To join Deccan7, contact the team, attend a free trial session with no commitment, then pick a batch and enrol. It takes three simple steps.') +
-      cards([
-        ['phone-call', 'Connect', 'Contact Our Team', 'Call or message us with your child’s age and favourite sport'],
-        ['bolt', 'Try', 'Attend a Free Trial', 'Join a trial session and meet your coach, no commitment'],
-        ['run', 'Start', 'Enrol & Start Training', 'Pick a batch, complete admission and begin training'],
-      ]) +
-      h2('Current offers') +
-      ul(['Admission offer: 15% off + free kit on annual enrolment', 'Sibling offer: 10% off for the second child', 'Multi-sport offer: add a second sport at 30% off']) +
-      trial,
-  },
   {
     slug: 'about-us',
     title: 'About Us',

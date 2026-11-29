@@ -51,24 +51,7 @@
       "url": ""
     }
   ],
-  "nav": [
-    {
-      "label": "Programs",
-      "href": "/programs/"
-    },
-    {
-      "label": "Coaches",
-      "href": "/coaches/"
-    },
-    {
-      "label": "Facilities",
-      "href": "/facilities/"
-    },
-    {
-      "label": "Admissions",
-      "href": "/admissions/"
-    }
-  ],
+  "nav": [],
   "footer": {
     "about": "Deccan7 is a sports academy for young athletes. Certified coaches, structured programs and modern facilities for cricket, football, badminton and more.",
     "company": [
@@ -116,5 +99,6 @@
     "favicon": "/img/favicon.png",
     "appleTouchIcon": "/img/apple-touch-icon.png",
     "social": "/img/og.jpg"
-  }
+  },
+  "sportPages": true
 }

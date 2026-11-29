@@ -75,5 +75,5 @@ ${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n
 ${faq.map((f) => `<div class="d7-qa"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n')}
 </div>
 <h2>Other programs</h2>
-<ul>${related.map((p) => `<li><a href="${sportPath(p)}">${esc(p.name)}</a> (${esc(p.age)})</li>`).join('')}<li><a href="/programs/">All programs and fees</a></li></ul>`;
+<ul>${related.map((p) => `<li><a href="${sportPath(p)}">${esc(p.name)}</a> (${esc(p.age)})</li>`).join('')}</ul>`;
 }
