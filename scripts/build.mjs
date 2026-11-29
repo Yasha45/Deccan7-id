@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc } from './lib/blocks.mjs';
+import { resolveCta } from './lib/cta.mjs';
 import { renderHome } from './lib/home.mjs';
 import { sportMeta, sportBody, sportFaq, sportPath, sportSlug } from './lib/sport.mjs';
 import pages from '../content/pages.mjs';
@@ -23,6 +24,8 @@ const home = readJson('home.json');
 const coaches = readJson('coaches.json');
 const reviews = readJson('reviews.json');
 const indexable = site.indexable !== false;
+site.ctaHref = resolveCta(site);
+if (site.ctaHref === '#') console.warn('WARNING: no WhatsApp/CTA link set (content/site.json -> cta). Buttons will point to "#".');
 const SITE_URL = (process.env.SITE_URL || site.url).replace(/\/+$/, '');
 const abs = (path) => SITE_URL + path;
 
@@ -193,7 +196,7 @@ function footer() {
 	<div>
 		<h2>${esc(f.newsTitle)}</h2>
 		<p class="d7-footer__news">${esc(f.newsText)}</p>
-		<a class="d7-btn d7-btn--yellow d7-btn--sm" href="${esc(site.ctaHref)}">Contact Us</a>
+		<a class="d7-btn d7-btn--yellow d7-btn--sm" href="${esc(site.ctaHref)}">${esc(f.ctaLabel || 'Chat on WhatsApp')}</a>
 	</div>
 </div>
 <div class="d7-wrap d7-footer__bar">
@@ -271,10 +274,9 @@ for (const pg of livePages) {
   const chain = [{ name: 'Home', path: '/' }, { name: pg.title, path }];
   const graph = [
     websiteEntity(),
-    pageEntity({ type: pg.slug === 'contact-us' ? 'ContactPage' : 'WebPage', path, name: pg.seo.title, description: pg.seo.description, breadcrumb: true }),
+    pageEntity({ path, name: pg.seo.title, description: pg.seo.description, breadcrumb: true }),
     breadcrumbEntity(path, chain),
   ];
-  if (pg.slug === 'contact-us') graph.push(academyEntity());
   if (pg.slug === 'coaches') graph.push(...personEntities());
   if (pg.slug === 'programs') {
     graph.push({ '@type': 'ItemList', '@id': abs(path) + '#programs', name: 'Sports programs', itemListElement: programs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(sportPath(x)) })) });

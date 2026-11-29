@@ -36,20 +36,6 @@ export const programsTable = (programs) =>
     .map((x) => `<tr><td data-label="Program">${esc(x.name)}</td><td data-label="Sport">${esc(x.sport)}</td><td data-label="Age Group">${esc(x.age)}</td><td data-label="Training">${esc(x.days)}</td><td data-label="Monthly Fee">${esc(x.fee)}</td></tr>`)
     .join('')}</tbody></table></div>`;
 
-/** Contact form. Posts to the contact service (server/contact.mjs) via nginx at /api/contact. */
-export const contactForm = () => `
-<div id="form"></div>
-<p class="d7-form__notice d7-form__notice--ok" data-d7-notice="ok" hidden>Thank you! Your message has been sent. We will get back to you soon.</p>
-<p class="d7-form__notice d7-form__notice--err" data-d7-notice="error" hidden>Sorry, something went wrong. Please check your details and try again.</p>
-<form class="d7-form" method="post" action="/api/contact">
-  <p class="d7-form__hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-  <p><label for="d7-name">Name <span>(required)</span></label><input id="d7-name" type="text" name="name" required maxlength="100" autocomplete="name"></p>
-  <p><label for="d7-email">Email <span>(required)</span></label><input id="d7-email" type="email" name="email" required maxlength="120" autocomplete="email"></p>
-  <p><label for="d7-phone">Phone</label><input id="d7-phone" type="tel" name="phone" maxlength="30" autocomplete="tel"></p>
-  <p><label for="d7-message">Message</label><textarea id="d7-message" name="message" rows="6" maxlength="3000"></textarea></p>
-  <p><button type="submit" class="d7-btn d7-btn--yellow">Send Message</button></p>
-</form>`;
-
 export const slugify = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** One section per program (used on /programs/). Anchors: /programs/#cricket etc. */

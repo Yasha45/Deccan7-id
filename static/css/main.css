@@ -244,3 +244,8 @@ h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
 .d7-reviews .d7-step{text-align:left}
 .d7-nap{font-style:normal;margin-top:16px;font-size:15px;line-height:1.7}
 .d7-nap a{color:#fff}
+
+/* Whole offer card is one link */
+a.d7-offer{text-decoration:none;color:inherit;cursor:pointer}
+a.d7-offer:hover{border-color:var(--yellow)}
+a.d7-offer:hover .d7-btn{filter:brightness(.95)}

@@ -18,7 +18,6 @@ export function renderHome(home, programs, site, reviews = { verified: false, it
 		<h1>${esc(hero.h1)}</h1>
 		<p class="d7-hero__btns">
 			${book()}
-			<a class="d7-btn d7-btn--red" href="#programs">View Programs</a>
 		</p>
 		${hero.kpis.length ? `<div class="d7-kpis">${hero.kpis.map((k) => `<div><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></div>`).join('')}</div>` : ''}
 	</div>
@@ -30,11 +29,11 @@ export function renderHome(home, programs, site, reviews = { verified: false, it
 		<p class="d7-center">${intro.paragraphs.map(esc).join('<br>')}</p>
 		${intro.offers
       .map(
-        (o) => `<div class="d7-offer">
+        (o) => `<a class="d7-offer" href="${cta}">
 			<div class="d7-offer__logo"><span>${icon(o.icon)}</span></div>
 			<div class="d7-offer__text"><small>${esc(o.label)}</small><strong>${esc(o.text)}</strong></div>
-			<a class="d7-btn d7-btn--orange" href="${cta}">Enrol Now</a>
-		</div>`
+			<span class="d7-btn d7-btn--orange">Enrol Now</span>
+		</a>`
       )
       .join('\n\t\t')}
 		<p>${esc(intro.lead)}</p>

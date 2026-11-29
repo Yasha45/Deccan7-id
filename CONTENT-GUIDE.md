@@ -14,7 +14,8 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 ## 2. Where each fact goes
 | Fact | File / field | Appears in |
 |---|---|---|
-| Phone, email, address, city, state, postcode, map link, opening hours (`"Mo-Sa 06:00-20:00"`), coordinates, price range (`"₹₹"`), area served | `site.json` → `contact` | Contact page, footer on every page, business structured data, `llms.txt`, sport-page titles ("Cricket Coaching in *City*") |
+| Where every "Book Free Trial" / "Enrol Now" / "Chat on WhatsApp" button goes | `site.json` → `cta` (`url` for your own link, or `whatsappNumber` like `919876543210` + `message`) | all buttons and the whole offer cards on Home |
+| Phone, email, address, city, state, postcode, map link, opening hours (`"Mo-Sa 06:00-20:00"`), coordinates, price range (`"₹₹"`), area served | `site.json` → `contact` | footer on every page, business structured data, `llms.txt`, sport-page titles ("Cricket Coaching in *City*") |
 | Social profile URLs | `site.json` → `social` | footer, `sameAs` in structured data |
 | Sports: name, ages, days, timing, fee, description, highlight | `programs.json` | Home table, Programs page, one landing page per sport at `/programs/<sport>/`, FAQs, schema |
 | Extra sport FAQs, custom title/description | `programs.json` → `faq`, `seoTitle`, `seoDescription` | that sport's page |
@@ -25,7 +26,7 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 
 ## 3. Writing rules that make pages rank and get quoted by AI answers
 - **Answer first.** The first sentence of every page states the answer in plain words (who, what, where, for whom). AI assistants quote opening sentences.
-- **Name the place.** Mention the city/area naturally in headings and the first paragraph of Home, About, Contact and each sport page.
+- **Name the place.** Mention the city/area naturally in headings and the first paragraph of Home, About and each sport page.
 - **Titles 30-60 characters, descriptions 120-155.** One topic per page; the title says what the page is, the description says why to click. The checker flags anything outside range.
 - **Questions as headings, short answers under them** (1-3 sentences). Real questions parents ask: cost, age, timings, kit, safety, trial class.
 - **Be specific and true.** Real coach names and credentials, real years, real fees, real photos. Never invent reviews, ratings or student numbers: it harms trust and can breach search-engine policies.

@@ -108,6 +108,7 @@ const B = (msg) => blockers.push(msg);
 const domain = (process.env.SITE_URL || site.url);
 if (/example\.(com|org|net)/i.test(domain)) B(`Domain is still the placeholder (${domain}). Set "url" in content/site.json (deploy.sh also passes it).`);
 if (!indexable) B('"indexable" is false in content/site.json: pages are noindex and robots.txt blocks crawlers. Set it to true when you launch.');
+if (!(site.cta && (site.cta.url || String(site.cta.whatsappNumber || '').replace(/\D/g, '')))) B('No WhatsApp/CTA link: every Book Free Trial / Enrol Now button points to "#". Set content/site.json -> cta.url or cta.whatsappNumber.');
 const c = site.contact, a = c.addressDetail || {};
 for (const [k, v] of [['phone', c.phone], ['email', c.email], ['opening hours', (c.openingHours || []).length], ['street address', a.streetAddress], ['city/locality', a.addressLocality], ['region/state', a.addressRegion], ['postal code', a.postalCode], ['map link (mapUrl)', c.mapUrl], ['areaServed', c.areaServed]]) if (!v) B(`Contact data missing: ${k} (content/site.json -> contact). Needed for local SEO and the business structured data.`);
 if (!(c.geo && c.geo.latitude != null)) B('Map coordinates missing (contact.geo.latitude / longitude).');

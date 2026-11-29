@@ -75,10 +75,6 @@
       {
         "label": "About Us",
         "href": "/about-us/"
-      },
-      {
-        "label": "Contact Us",
-        "href": "/contact-us/"
       }
     ],
     "legal": [
@@ -96,9 +92,14 @@
       }
     ],
     "newsTitle": "Questions About Admissions?",
-    "newsText": "Ask about new batches, tournaments and admission offers."
+    "newsText": "Ask about new batches, tournaments and admission offers.",
+    "ctaLabel": "Chat on WhatsApp"
   },
-  "ctaHref": "/contact-us/",
   "indexable": false,
-  "pricesVerified": false
+  "pricesVerified": false,
+  "cta": {
+    "url": "",
+    "whatsappNumber": "",
+    "message": "Hi! I would like to book a free trial at Deccan7 Sports Academy."
+  }
 }

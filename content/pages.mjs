@@ -1,22 +1,13 @@
 // Inner pages. Edit text here; run `npm run build` to regenerate the site.
 // `body` is raw HTML placed inside the page template. Home lives in home.json.
 import { readFileSync } from 'node:fs';
-import { p, h2, ul, button, cards, programsTable, programDetails, contactForm, esc } from '../scripts/lib/blocks.mjs';
+import { p, h2, ul, button, cards, programsTable, programDetails } from '../scripts/lib/blocks.mjs';
+import { resolveCta } from '../scripts/lib/cta.mjs';
 
 const programs = JSON.parse(readFileSync(new URL('./programs.json', import.meta.url)));
 const coaches = JSON.parse(readFileSync(new URL('./coaches.json', import.meta.url)));
 const site = JSON.parse(readFileSync(new URL('./site.json', import.meta.url)));
-const trial = button('Book a Free Trial', site.ctaHref);
-const c = site.contact;
-const ad = c.addressDetail || {};
-const addressText = [ad.streetAddress, ad.addressLocality, ad.addressRegion, ad.postalCode].filter(Boolean).join(', ') || c.address || '';
-const hoursText = (c.openingHours || []).join('; ') || c.hours || '';
-const TBA = 'to be added';
-const contactLine = (label, html) => `<strong>${label}:</strong> ${html || TBA}`;
-const phoneHtml = c.phone ? `<a href="tel:${esc(c.phone.replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>` : '';
-const emailHtml = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
-const addressHtml = addressText ? esc(addressText) + (c.mapUrl ? ` (<a href="${esc(c.mapUrl)}" rel="noopener">view on map</a>)` : '') : '';
-
+const trial = button('Book a Free Trial', resolveCta(site));
 export default [
   {
     slug: 'programs',
@@ -25,7 +16,7 @@ export default [
     body:
       p(`Deccan7 Sports Academy offers coaching in ${programs.length} sports (${programs.map((x) => x.sport.toLowerCase()).join(', ')}) for children and young adults from age 5 upwards, in batches grouped by age and skill level. Fees shown are sample values.`) +
       programsTable(programs) +
-      programDetails(programs, site.ctaHref) + trial,
+      programDetails(programs, resolveCta(site)) + trial,
   },
   {
     slug: 'coaches',
@@ -80,16 +71,6 @@ export default [
         ['building-stadium', 'Facilities', 'Modern Facilities', 'Grounds, courts and a conditioning gym.'],
         ['shield-check', 'Safety', 'Safe Sessions', 'Supervised training with first-aid trained staff.'],
       ]),
-  },
-  {
-    slug: 'contact-us',
-    title: 'Contact Us',
-    seo: { title: 'Contact Deccan7 Sports Academy – Book a Free Trial', description: 'Contact Deccan7 Sports Academy to book a free trial or ask about admissions, batches and fees. Send us a message and we reply within one working day.' },
-    body:
-      p('Reach out to book a free trial or ask about admissions.') +
-      ul([contactLine('Phone', phoneHtml), contactLine('Email', emailHtml), contactLine('Address', addressHtml), contactLine('Hours', esc(hoursText))]) +
-      h2('Send us a message') +
-      contactForm(),
   },
   {
     slug: 'blog',
