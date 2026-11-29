@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Contact form service. Replaces the WordPress wp_mail() handler.
+// Contact form service: receives the website form and emails the academy.
 //   POST /api/contact  (application/x-www-form-urlencoded)  -> emails the academy, 303-redirects back.
 // Runs on 127.0.0.1 behind nginx. Config via environment (see deploy/contact.env.example).
 import http from 'node:http';

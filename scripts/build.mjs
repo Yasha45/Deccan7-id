@@ -144,7 +144,7 @@ const homeSchema = {
 write('index.html', layout({ seo: home.seo, path: '/', body: renderHome(home, programs, site), schema: homeSchema }));
 sitemap.push('/');
 
-// Inner pages -> /<slug>/index.html (same URLs the WordPress site used).
+// Inner pages -> /<slug>/index.html (clean URLs).
 for (const pg of pages) {
   const path = `/${pg.slug}/`;
   const seo = { title: `${pg.seo.title} – ${site.name}`, description: pg.seo.description };
