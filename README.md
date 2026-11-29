@@ -1,7 +1,7 @@
 # Deccan7 Sports Academy website
 
 A plain static site (no WordPress, no PHP, no database) plus a small Node service for the contact form.
-It is a 1:1 port of the old WordPress theme: same design, same URLs (`/programs/`, `/contact-us/` ...), same SEO tags.
+Clean URLs (`/programs/`, `/contact-us/` ...), per-page SEO tags, sitemap and robots.txt are generated at build time.
 
 ```
 content/      All text and data  (site.json, home.json, programs.json, pages.mjs)
@@ -10,7 +10,6 @@ scripts/      build.mjs (generator), preview.mjs (local server)
 server/       contact.mjs        (contact form -> email)
 deploy/       nginx config, systemd unit, setup + deploy scripts
 public/       Build output (git-ignored). This is what nginx serves.
-legacy-wordpress/   The old theme and export files, kept for reference. Safe to delete once you are live.
 ```
 
 Requires Node 20+. Fonts (Roboto, Inter, SIL OFL) are self-hosted in `static/fonts/`, so the site makes no third-party requests. `npm run preview` sends the same security headers (including a strict Content-Security-Policy) as production, so anything that would be blocked shows up locally.
@@ -57,9 +56,10 @@ It builds the site with your real domain (canonical URLs, sitemap, Open Graph), 
 
 **Security headers.** `deploy/security-headers.conf` is installed by `setup-server.sh`. After HTTPS works, uncomment the `Strict-Transport-Security` line in `/etc/nginx/snippets/deccan7-security.conf` and reload nginx. If you add an external script, font or embed later, allow its host in the CSP line.
 
-## Moving from WordPress: checklist
-1. Set the real domain in `content/site.json` (`url`) and fill in phone, email, address, hours, social links.
-2. URLs are unchanged, so existing Google rankings and links keep working. `/wp-sitemap.xml` redirects to `/sitemap.xml`; submit it in Google Search Console.
-3. Lower the DNS TTL a day before, deploy and test on the server IP, then switch DNS.
-4. Keep the old WordPress site for a week as a fallback, then cancel it.
-5. Anything the WordPress site had beyond this theme (blog posts, form entries, uploaded media) is not migrated. The Blog page is a placeholder.
+## Launch checklist
+1. In `content/site.json` set the real domain (`url`), phone, email, address, hours and social links.
+2. Replace the placeholders: coach names (`content/pages.mjs`), fees (`content/programs.json`), and the stats row (`hero.kpis` in `content/home.json`, hidden until you have real numbers).
+3. Write the Privacy, Terms and Disclaimer pages properly (`content/pages.mjs`). They are one-paragraph stubs and you collect children's details.
+4. Deploy to the server's IP or a test subdomain first. Check every page, `/api/health`, a test enquiry email, and the site on a real phone.
+5. Switch DNS, run certbot, then enable the HSTS line (see Security headers).
+6. Submit `https://yourdomain/sitemap.xml` in Google Search Console.
