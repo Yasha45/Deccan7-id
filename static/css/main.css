@@ -225,6 +225,9 @@ h1,h2,h3,h4,p,li,td,th,strong,a{overflow-wrap:break-word}
 .d7-btn .d7-ico{margin-right:.5em;width:1.1em;height:1.1em;vertical-align:-.18em}
 .d7-step__i .d7-ico{width:34px;height:34px;color:var(--navy)}
 .d7-offer__logo .d7-ico{width:46px;height:46px;color:var(--yellow)}
+.d7-offer__logo--img{overflow:hidden;padding:0}
+.d7-offer__logo--img picture,.d7-offer__logo--img img{display:block;width:100%;height:100%}
+.d7-offer__logo--img img{object-fit:cover}
 .d7-table--two td .d7-ico{margin-right:.55em;color:var(--navy)}
 .d7-faqs .d7-narrow{max-width:840px;margin-inline:auto}
 
