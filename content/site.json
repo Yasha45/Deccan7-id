@@ -15,13 +15,13 @@
   "contact": {
     "phone": "",
     "email": "",
-    "address": "",
-    "hours": "",
+    "address": "Everywhere",
+    "hours": "24 X 7",
     "addressDetail": {
-      "streetAddress": "",
-      "addressLocality": "",
-      "addressRegion": "",
-      "postalCode": "",
+      "streetAddress": "India",
+      "addressLocality": "India",
+      "addressRegion": "India",
+      "postalCode": "110023",
       "addressCountry": "IN"
     },
     "geo": {
@@ -30,8 +30,8 @@
     },
     "openingHours": [],
     "mapUrl": "",
-    "priceRange": "",
-    "areaServed": ""
+    "priceRange": "100-1000000",
+    "areaServed": "Everywhere"
   },
   "nav": [],
   "footer": {
