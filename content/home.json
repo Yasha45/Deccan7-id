@@ -65,30 +65,48 @@
     "offers": [
       {
         "icon": "cricket",
+        "image": {
+          "src": "/img/offer-admission.jpg",
+          "alt": "Kids training at Deccan7 Sports Academy – admission offer",
+          "title": "Admission offer: 15% off plus free kit"
+        },
         "label": "Admission Offer",
         "text": "15% Off + Free Kit on Annual Enrolment",
         "button": {
           "label": "Enrol Now",
           "link": ""
-        }
+        },
+        "title": "Admission offer: 15% off plus free kit"
       },
       {
         "icon": "ball-football",
+        "image": {
+          "src": "/img/offer-sibling.jpg",
+          "alt": "Siblings playing together at Deccan7 Sports Academy – sibling offer",
+          "title": "Sibling offer: 10% off for the second child"
+        },
         "label": "Sibling Offer",
         "text": "10% Off for the Second Child",
         "button": {
           "label": "Enrol Now",
           "link": ""
-        }
+        },
+        "title": "Sibling offer: 10% off for the second child"
       },
       {
         "icon": "feather",
+        "image": {
+          "src": "/img/offer-multi-sport.jpg",
+          "alt": "Young athletes in multiple sports at Deccan7 – multi-sport offer",
+          "title": "Multi-sport offer: add a 2nd sport at 30% off"
+        },
         "label": "Multi-Sport Offer",
         "text": "Add a 2nd Sport at 30% Off",
         "button": {
           "label": "Enrol Now",
           "link": ""
-        }
+        },
+        "title": "Multi-sport offer: add a 2nd sport at 30% off"
       }
     ],
     "lead": "With Deccan7 you can:",

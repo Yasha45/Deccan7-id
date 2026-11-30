@@ -63,7 +63,7 @@ export function renderHome(home, programs, site, reviews = { verified: false, it
       .map((o, n) => {
         const l = linkOf(o.button, `intro.offers[${n}].button`);
         const im = resolveImage(o.image, `${where} intro.offers[${n}].image`);
-        return `<a class="d7-offer" href="${esc(l)}"${/^https?:/.test(l) ? ' rel="noopener"' : ''}>
+        return `<a class="d7-offer" href="${esc(l)}"${o.title ? ` title="${esc(o.title)}" aria-label="${esc(o.title)}"` : ''}${/^https?:/.test(l) ? ' rel="noopener"' : ''}>
 			<div class="d7-offer__logo${im ? ' d7-offer__logo--img' : ''}">${im ? picture(im) : `<span>${icon(o.icon)}</span>`}</div>
 			<div class="d7-offer__text"><small>${esc(o.label)}</small><strong>${esc(o.text)}</strong></div>
 			<span class="d7-btn d7-btn--orange">${esc((o.button && o.button.label) || 'Enrol Now')}</span>

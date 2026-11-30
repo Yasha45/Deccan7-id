@@ -53,7 +53,7 @@ export function resolveImage(img, where) {
 
 /** <picture> with optional WebP source. `cls` is placed on the <img>. */
 export function picture(img, { cls = '', eager = false } = {}) {
-  return `<picture>${img.webp ? `<source type="image/webp" srcset="${esc(img.webp)}">` : ''}<img${cls ? ` class="${cls}"` : ''} src="${esc(img.src)}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  return `<picture>${img.webp ? `<source type="image/webp" srcset="${esc(img.webp)}">` : ''}<img${cls ? ` class="${cls}"` : ''} src="${esc(img.src)}" alt="${esc(img.alt)}"${img.title ? ` title="${esc(img.title)}"` : ''} width="${img.width}" height="${img.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 
 /** Preload tag for the page's main image. */
