@@ -63,7 +63,7 @@ It builds the site with your real domain (canonical URLs, sitemap, Open Graph), 
 ## Launch checklist
 `npm run launch-check` lists everything still to do (it exits with an error while any placeholder or launch switch remains). Full guidance for replacing the dummy content is in [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
 
-1. In `content/site.json` set the real domain (`url`), phone, email, addressand hours.
+1. In `content/site.json` set the real domain (`url`), phone, email, address and hours.
 2. Replace the placeholders: coach names (`content/pages.mjs`), fees (`content/programs.json`), and the stats row (`hero.kpis` in `content/home.json`, hidden until you have real numbers).
 3. Deploy to the server's IP or a test subdomain first. Check every page, `/api/health`, a test enquiry email, and the site on a real phone.
 4. Switch DNS, run certbot, then enable the HSTS line (see Security headers).
