@@ -4,8 +4,8 @@
     "sections: the order of the page. Remove a name to hide that section. Allowed: hero, intro, steps, reviews, programs, faq.",
     "Buttons look like { \"label\": \"Book Free Trial\", \"link\": \"\", \"icon\": \"phone-call\", \"style\": \"yellow\" }. Leave link empty to use the WhatsApp link from site.json (cta). Otherwise use /page/, #section, https://..., mailto: or tel:. style: yellow, red or orange. icon is optional (a name from content/icons).",
     "Images look like { \"src\": \"/img/photo.jpg\", \"webp\": \"/img/photo.webp\", \"alt\": \"what the photo shows\" }. Put the files in static/img/ first. webp is optional. Use \"alt\": \"\" only for purely decorative images. Size is read from the file. Keep each image under 200 KB.",
-    "The programs table comes from programs.json (it also feeds the sport pages). Each row links to its sport page unless site.json has \"sportPages\": false.",
-    "The programs table comes from programs.json (it also feeds the sport pages)."
+    "The programs table comes from programs.json.",
+    "The programs table comes from programs.json."
   ],
   "sections": [
     "hero",

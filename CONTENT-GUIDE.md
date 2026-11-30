@@ -18,8 +18,7 @@ In `content/site.json`: set `url` to the real domain, `indexable` to `true` (unt
 |---|---|---|
 | Where every "Book Free Trial" / "Enrol Now" / "Chat on WhatsApp" button goes | `site.json` → `cta` (`url` for your own link, or `whatsappNumber` like `919876543210` + `message`) | all buttons and the whole offer cards on Home |
 | Phone, email, address, city, state, postcode, map link, opening hours (`"Mo-Sa 06:00-20:00"`), coordinates, price range (`"₹₹"`), area served | `site.json` → `contact` | footer on every page, business structured data, `llms.txt`, sport-page titles ("Cricket Coaching in *City*") |
-| Sports: name, ages, days, timing, fee, description, highlight | `programs.json` | Home table, FAQs, structured data. Set `"sportPages": true` in `site.json` to also build one landing page per sport at `/programs/<sport>/` (off now: the site is a single page) |
-| Extra sport FAQs, custom title/description | `programs.json` → `faq`, `seoTitle`, `seoDescription` | that sport's page |
+| Sports: name, ages, days, timing, fee, description, highlight | `programs.json` | Home table, structured data. |
 | Parent reviews (real ones only) | `reviews.json` (set `"verified": true`) | Home "What Parents Say" + rating markup |
 | **Everything on the Home page:** text, buttons (label + link + icon), hero and section images, section order, show/hide a section, SEO title/description. Read the `_help` block at the top of the file. | `home.json` | Home (visible Q&A; FAQ markup is also emitted but Google no longer shows FAQ rich results, so the value is the visible text) |
 | Extra pages (none at the moment; the Blog is hidden) with title/description | `pages.mjs` | each page |

@@ -12,7 +12,6 @@ import { esc } from './lib/blocks.mjs';
 import { resolveCta } from './lib/cta.mjs';
 import { renderHome } from './lib/home.mjs';
 import { resolveImage, picture, preloadTag } from './lib/media.mjs';
-import { sportMeta, sportBody, sportFaq, sportPath, sportSlug } from './lib/sport.mjs';
 import pages from '../content/pages.mjs';
 
 // Content mistakes (bad link, missing image, unknown section...) print one plain line instead of a stack trace.
@@ -94,8 +93,7 @@ function academyEntity() {
     priceRange: c.priceRange,
     areaServed: c.areaServed,
     hasMap: c.mapUrl,
-    // With no separate sport pages, the programs are described right here on the business entity.
-    hasOfferCatalog: site.sportPages === false ? {
+    hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Sports programs',
       itemListElement: programs.map((x) => {
@@ -107,7 +105,7 @@ function academyEntity() {
           ...(site.pricesVerified && price ? { price, priceCurrency: 'INR' } : {}),
         };
       }),
-    } : undefined,
+    },
     ...(reviews.verified && reviews.items.length ? {
       aggregateRating: { '@type': 'AggregateRating', ratingValue: +(reviews.items.reduce((a, r) => a + r.rating, 0) / reviews.items.length).toFixed(1), reviewCount: reviews.items.length, bestRating: 5, worstRating: 1 },
       review: reviews.items.map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.text, ...(r.date && { datePublished: r.date }) })),
@@ -140,21 +138,6 @@ const faqEntity = (path, items) => ({
   '@id': abs(path) + '#faq',
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
-const serviceEntity = (x) => {
-  const price = feeNumber(x.fee);
-  return {
-    '@type': 'Service',
-    '@id': abs(sportPath(x)) + '#service',
-    name: x.name,
-    serviceType: `${x.sport} coaching`,
-    description: x.about,
-    provider: { '@id': ORG_ID },
-    url: abs(sportPath(x)),
-    audience: { '@type': 'PeopleAudience', suggestedAudience: x.age },
-    // Prices are published as an Offer only after site.json "pricesVerified" is set to true.
-    ...(site.pricesVerified && price ? { offers: { '@type': 'Offer', price, priceCurrency: 'INR', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' }, url: abs(sportPath(x)) } } : {}),
-  };
-};
 const ld = (graph) => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------- HTML shell ---------- */
@@ -297,22 +280,6 @@ for (const pg of livePages) {
   sitemap.push(path);
 }
 
-// One landing page per sport -> /programs/<sport>/ (generated from content/programs.json; off with site.json "sportPages": false)
-for (const x of site.sportPages === false ? [] : programs) {
-  const path = sportPath(x);
-  const m = sportMeta(x, site);
-  const chain = [{ name: 'Home', path: '/' }, { name: x.sport, path }];
-  const graph = [
-    websiteEntity(),
-    pageEntity({ path, name: m.title, description: m.description, breadcrumb: true }),
-    breadcrumbEntity(path, chain),
-    serviceEntity(x),
-    faqEntity(path, sportFaq(x, site)),
-  ];
-  write(`programs/${sportSlug(x)}/index.html`, layout({ seo: { title: m.title, description: m.description }, path, body: innerPage(m.h1, sportBody(x, programs, site), chain), schema: ld(graph) }));
-  sitemap.push(path);
-}
-
 // 404 (served by nginx for unknown URLs).
 write('404.html', layout({
   seo: { title: `Page not found – ${site.name}`, description: '' },
@@ -356,7 +323,7 @@ write('llms.txt', `# ${site.name}
 
 ${keyPages.length ? `## Pages\n${keyPages.map((p) => `- [${p.title}](${abs(`/${p.slug}/`)}): ${p.seo.description}`).join('\n')}\n` : ''}
 ## Programs
-${programs.map((x) => (site.sportPages === false ? `- ${x.name}: ${x.age}, ${x.days}, ${x.timing.toLowerCase()} batches` : `- [${x.name}](${abs(sportPath(x))}): ${x.age}, ${x.days}`)).join('\n')}
+${programs.map((x) => `- ${x.name}: ${x.age}, ${x.days}, ${x.timing.toLowerCase()} batches`).join('\n')}
 ${facts.length ? `\n## Contact\n${facts.map((f) => `- ${f}`).join('\n')}\n` : ''}`);
 
-console.log(`Built ${sitemap.length + 1} pages${site.sportPages === false ? '' : ` (${programs.length} sport pages)`} -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);
+console.log(`Built ${sitemap.length + 1} pages -> ${out}  (SITE_URL=${SITE_URL}, lastmod=${lastmod})`);
