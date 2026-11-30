@@ -23,7 +23,7 @@ npm run preview      # http://localhost:8080
 ## Editing content
 | What | File |
 |---|---|
-| Site name, nav, footer, phone/email/address/hours, social links | `content/site.json` |
+| Site name, nav, footer, phone/email/address/hours | `content/site.json` |
 | **Whole Home page** (text, buttons and links, images, section order, show/hide sections, FAQs). Start with the `_help` notes at the top. | `content/home.json` |
 | Logo, favicon, social preview and inner-page banner images | `content/site.json` → `images` |
 | Programs and fees (feeds the Home table and the sport pages) | `content/programs.json` |
@@ -34,7 +34,7 @@ npm run preview      # http://localhost:8080
 Social icons with an empty `url` are hidden.
 Edit, run `npm run build`, and redeploy.
 
-**Local-SEO and structured data.** Fill in `contact.addressDetail`, `contact.geo`, `contact.openingHours` (e.g. `"Mo-Sa 06:00-20:00"`), `contact.priceRange`, `contact.areaServed`, `contact.mapUrl` and the `social` URLs in `content/site.json`. Anything filled in appears automatically in the JSON-LD (business address, phone, hours, map, social profiles) and in `llms.txt`; empty fields are left out.
+**Local-SEO and structured data.** Fill in `contact.addressDetail`, `contact.geo`, `contact.openingHours` (e.g. `"Mo-Sa 06:00-20:00"`), `contact.priceRange`, `contact.areaServed`, `contact.mapUrl`  in `content/site.json`. Anything filled in appears automatically in the JSON-LD (business address, phone, hours, map) and in `llms.txt`; empty fields are left out.
 **Hidden pages.** A page with `draft: true` in `content/pages.mjs` is not built or listed in the sitemap (the Blog is hidden this way until it has posts).
 **Production builds.** `npm run build:prod` (used by `deploy.sh`) refuses to run while the domain is still `example.com`.
 
@@ -63,7 +63,7 @@ It builds the site with your real domain (canonical URLs, sitemap, Open Graph), 
 ## Launch checklist
 `npm run launch-check` lists everything still to do (it exits with an error while any placeholder or launch switch remains). Full guidance for replacing the dummy content is in [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
 
-1. In `content/site.json` set the real domain (`url`), phone, email, address, hours and social links.
+1. In `content/site.json` set the real domain (`url`), phone, email, addressand hours.
 2. Replace the placeholders: coach names (`content/pages.mjs`), fees (`content/programs.json`), and the stats row (`hero.kpis` in `content/home.json`, hidden until you have real numbers).
 3. Deploy to the server's IP or a test subdomain first. Check every page, `/api/health`, a test enquiry email, and the site on a real phone.
 4. Switch DNS, run certbot, then enable the HSTS line (see Security headers).

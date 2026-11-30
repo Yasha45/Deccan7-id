@@ -71,7 +71,6 @@ const ORG_ID = abs('/#academy');
 const SITE_ID = abs('/#website');
 const c = site.contact;
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)));
-const socialUrls = site.social.map((s) => s.url).filter(Boolean);
 
 const feeNumber = (fee) => Number(String(fee).replace(/[^0-9.]/g, '')) || null;
 
@@ -95,7 +94,6 @@ function academyEntity() {
     priceRange: c.priceRange,
     areaServed: c.areaServed,
     hasMap: c.mapUrl,
-    sameAs: socialUrls,
     // With no separate sport pages, the programs are described right here on the business entity.
     hasOfferCatalog: site.sportPages === false ? {
       '@type': 'OfferCatalog',
@@ -207,7 +205,6 @@ function nap() {
 function footer() {
   const f = site.footer;
   const list = (items) => `<ul class="d7-footer__list">${items.map((i) => `<li><a href="${esc(i.href)}">${esc(i.label)}</a></li>`).join('')}</ul>`;
-  const social = site.social.filter((s) => s.url);
   const cols = [f.company.length && `<div><h2>Company</h2>${list(f.company)}</div>`, f.legal.length && `<div><h2>Legal</h2>${list(f.legal)}</div>`].filter(Boolean);
   return `<div class="d7-wrap d7-footer__grid d7-footer__grid--n${2 + cols.length}">
 	<div class="d7-footer__about"><p>${esc(f.about)}</p>${nap()}</div>
@@ -220,7 +217,6 @@ function footer() {
 </div>
 <div class="d7-wrap d7-footer__bar">
 	<span>&copy; ${new Date().getFullYear()} ${esc(site.shortName)}. All rights reserved.</span>
-	${social.length ? `<span class="d7-social">${social.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a>`).join('')}</span>` : ''}
 </div>`;
 }
 

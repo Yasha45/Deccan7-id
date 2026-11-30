@@ -119,7 +119,6 @@ if (!(site.cta && (site.cta.url || String(site.cta.whatsappNumber || '').replace
 const c = site.contact, a = c.addressDetail || {};
 for (const [k, v] of [['phone', c.phone], ['email', c.email], ['opening hours', (c.openingHours || []).length], ['street address', a.streetAddress], ['city/locality', a.addressLocality], ['region/state', a.addressRegion], ['postal code', a.postalCode], ['map link (mapUrl)', c.mapUrl], ['areaServed', c.areaServed]]) if (!v) B(`Contact data missing: ${k} (content/site.json -> contact). Needed for local SEO and the business structured data.`);
 if (!(c.geo && c.geo.latitude != null)) B('Map coordinates missing (contact.geo.latitude / longitude).');
-if (!site.social.some((s) => s.url)) B('No social profile URLs (site.json -> social). They become "sameAs" links that help search and AI tools confirm who you are.');
 if (!c.priceRange) B('priceRange is empty (e.g. "₹₹").');
 if (!site.pricesVerified) B('"pricesVerified" is false: fees are NOT published as structured-data prices. Set true once the fees in programs.json are real.');
 if (!reviews.verified) infos.push('Reviews are off (content/reviews.json "verified": false). Add real parent reviews and set it true to show them and publish rating markup. Never use invented reviews.');

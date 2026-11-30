@@ -123,7 +123,6 @@ p{margin:0 0 1.2em}
 .d7-footer a{color:#fff;text-decoration:none}
 .d7-footer .d7-btn--yellow{color:#000}
 .d7-footer__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:50px;padding-top:26px;padding-bottom:30px;font-size:14px}
-.d7-social a{margin-left:18px;font-size:14px}
 
 /* Tablet */
 @media (max-width:921px){
