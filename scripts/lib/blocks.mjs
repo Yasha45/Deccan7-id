@@ -32,8 +32,8 @@ export const cards = (items) =>
     .join('')}</div>`;
 
 export const programsTable = (programs) =>
-  `<div class="d7-tablewrap"><table class="d7-table"><thead><tr><th>Program</th><th>Sport</th><th>Age Group</th><th>Training</th><th>Monthly Fee</th></tr></thead><tbody>${programs
-    .map((x) => `<tr><td data-label="Program">${esc(x.name)}</td><td data-label="Sport">${esc(x.sport)}</td><td data-label="Age Group">${esc(x.age)}</td><td data-label="Training">${esc(x.days)}</td><td data-label="Monthly Fee">${esc(x.fee)}</td></tr>`)
+  `<div class="d7-tablewrap"><table class="d7-table"><thead><tr><th>Program</th><th>Minimum Amount</th><th>Deposit</th><th>Payment Method</th><th>Charges</th></tr></thead><tbody>${programs
+    .map((x) => `<tr><td data-label="Program">${esc(x.name)}</td><td data-label="Minimum Amount">${esc(x.sport)}</td><td data-label="Payment Method">${esc(x.age)}</td><td data-label="Payment Method">${esc(x.days)}</td><td data-label="Charges">${esc(x.fee)}</td></tr>`)
     .join('')}</tbody></table></div>`;
 
 export const slugify = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
